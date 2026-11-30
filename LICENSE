@@ -1,0 +1,59 @@
+Immersive Nuclear Wiki License
+==============================
+
+This wiki (its text, pages, flow charts, models and images) belongs to the Immersive Nuclear project and is under the
+same license as the mod, below. You may link to it and quote short parts with credit; you may not copy or mirror it.
+
+
+Copyright (c) 2026 FlipThunder2607. All rights reserved, except for the permissions given below.
+
+This license is based on Blu's License of Common Sense by BluSunrize, the license of Immersive Engineering, the mod
+Immersive Nuclear is built on. Like Immersive Engineering, this project keeps its code visible so that others can learn
+from it, and asks that the work is not taken, reposted or sold without credit or permission.
+
+## What you *can* do
+- Look at the code, learn from it and draw inspiration from it.
+- Fork this repository to work on changes and submit Pull Requests.
+- Use Immersive Nuclear in modpacks, on CurseForge, Modrinth and any other platform, and on public or private servers,
+  as long as the mod is downloaded from an official source (see below) and not altered.
+- Make addons that depend on Immersive Nuclear and use its classes and API.
+- Make videos, streams, screenshots and reviews of the mod.
+
+## What you *can not* do
+- Claim any of this project, its code or its assets as your own.
+- Redistribute the mod's files (compiled or source), whole or in part, on any website or service other than the official
+  sources, without written permission from the license holder. Mirrors, reuploads and "download" sites are not allowed.
+- Distribute modified versions of the mod.
+- Copy large sections of the code (classes, complex methods) into other projects without permission and credit.
+- Monetize any part of this project: selling it, putting it behind a paywall, or restricting access to any of its
+  content with payments or "donations". The platforms' own reward programs (such as CurseForge's points) are exempt.
+
+## What you *have to* abide by
+- Give proper credit (the mod's name and its author, with a link to an official source) wherever you use or show the mod.
+- If you were given permission to use portions of the code, the project that uses them must also be visible source.
+
+## Assets
+- The models, textures, sounds and other art of this project may not be copied or reused without permission.
+- Some textures are copies or remixes of Immersive Engineering's, used under its license's clause for addons; they stay
+  under Immersive Engineering's license. Other third-party assets are credited in the README and stay under their own
+  licenses.
+
+## Official sources
+- GitHub: https://github.com/FlipThunder2607/Immersive-Nuclear
+- CurseForge: https://www.curseforge.com/minecraft/mc-mods/immersive-nuclear
+- Modrinth: https://modrinth.com/mod/immersive-nuclear
+
+## Contributing to this repository
+- The original author keeps the copyright of the code and resources they contribute.
+- The owner of this repository is given the right to use, modify and distribute contributed code and resources as part
+  of this project, under this license. This may not be withdrawn.
+- Any code or resource submitted must be licensed to this project under this license.
+
+## Warranty
+This project is provided "as is", without warranty of any kind, including but not limited to the warranties of
+merchantability, fitness for a particular purpose or non-infringement. The authors or copyright holders are not liable
+for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or
+in connection with this project, its use or related projects.
+
+The license holder reserves the right to revoke these permissions from anyone who breaks this license.
+For questions or permissions, open an issue on the GitHub repository.

@@ -48,3 +48,7 @@ It is a static site: open `index.html` in a browser, no server or build step nee
 Immersive Nuclear is an addon for [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering) by
 BluSunrize and Damien A.W. Hazard. The 3D models and icons use Immersive Engineering's textures, which stay under its
 own license; see the wiki's credits page.
+
+## License
+
+The wiki is under the same license as the mod: all rights reserved, with explicit permissions. See [LICENSE](LICENSE).
