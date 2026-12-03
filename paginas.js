@@ -3,7 +3,7 @@
    each page shows and adds the texts. The planned topics (enrichment onwards) have their own small graphs here, built
    from docs/PLANEJAMENTO-INICIAL.md, docs/CADEIA-URANIO-ATE-COMBUSTIVEL.md (the machines of enrichment and fuel),
    docs/SUBPRODUTOS-ENRIQUECIMENTO-E-COMBUSTIVEL.md (their products and by-products, researched) and
-   docs/contaminacao-immersive-nuclear-v1.txt: nothing in them is decided beyond what those documents say, so their
+   docs/contaminacao-immersive-atomic-v1.txt: nothing in them is decided beyond what those documents say, so their
    nodes are 'Previsto' (named in the chain) or 'Em aberto'.
    Image paths are relative to design/ (D). */
 window.IN_WIKI=(()=>{
@@ -22,7 +22,7 @@ const plan=(nodes,edges,side=false)=>{const ns=nodes.map(([id,name,col,row,kind,
 const OPEN='A definir.';
 // The bus line that joins the computer peripherals to the mainframe (automation page)
 const BUS=row=>[[5.63,row],[5.5,row],[5.5,2],[4.37,2]];
-// ---------- Contamination tree (docs/contaminacao-immersive-nuclear-v1.txt) ----------
+// ---------- Contamination tree (docs/contaminacao-immersive-atomic-v1.txt) ----------
 // Two halves side by side (radiological + particulate, chemical + physical). Per type: its protections on the left, the
 // type, its subtypes in a column, and on each subtype's row the materials and machines where it shows up, fed by a bus
 // line above the row. A material's square says whether its warning is already in the game's tooltip ('No jogo') or
@@ -875,7 +875,7 @@ const pages=[
     ['Papel','Calor de alta temperatura para outras linhas e isótopos dos alvos irradiados.'],
     ['Em aberto','De onde vem a liga, os materiais dos alvos e dos refletores, quais máquinas usam o calor e os usos dos isótopos.']]},
 {id:'energia',group:'Próximas etapas',desc:'Do vapor à eletricidade',title:'Geração de energia',tag:'previsto',
-  lead:'A instalação de geração, comum a todos os modos do reator. O IN tem uma rede elétrica própria que no fim se liga aos fios do IE, e o que importa nela é o balanço de carga: a geração precisa acompanhar o consumo. O vapor move a turbina, o alternador gera energia bruta que oscila, e a subestação ao lado da usina a limpa e entrega aos fios do IE. Tudo planejamento; esboços 3D só como ideia.',
+  lead:'A instalação de geração, comum a todos os modos do reator. O Immersive Atomic tem uma rede elétrica própria que no fim se liga aos fios do IE, e o que importa nela é o balanço de carga: a geração precisa acompanhar o consumo. O vapor move a turbina, o alternador gera energia bruta que oscila, e a subestação ao lado da usina a limpa e entrega aos fios do IE. Tudo planejamento; esboços 3D só como ideia.',
   graph:{plan:plan([
     ['vapor','Vapor do reator',0,0,'fluid','Previsto','Dos separadores ou geradores de vapor.','Úmido (água leve e pesada) ou superaquecido (sódio e chumbo-bismuto). Fluidos novos. Vem da página Reator.',{page:'reator',img:'fluidos/steam_still.png'}],
     ['valv','Válvula de parada',1,0,'machine','Previsto','Corpo da oficina pesada + internos da Estação.','Fecha o vapor de uma vez quando o pino de sobrevelocidade dispara.',{glyph:'⊗'}],
@@ -938,7 +938,7 @@ const pages=[
     ['A bancada do rotor','Dois suportes onde o eixo fica apoiado; por cima, a ponte rolante com a cabeça de montador encaixa as rodas, crava as palhetas e põe o pino na ponta. Sai um rotor por seção (alta, baixa ou de liga). Por enquanto é só o encaixe das peças.'],
     ['Depois','Balanceamento do rotor, de onde vem o eixo nu (prensa de forja ou torno gigante) e outras máquinas pesadas ficam para depois.']]},
 {id:'gerSub',section:'Equipamentos',short:'Subestação e rede',parent:'energia',title:'Subestação e rede elétrica',tag:'previsto',
-  lead:'O IN tem uma rede elétrica própria que no fim se liga aos fios do IE. A energia sai suja do alternador e é limpa e convertida numa subestação a céu aberto, montada com peças soltas ao lado da usina.',
+  lead:'O Immersive Atomic tem uma rede elétrica própria que no fim se liga aos fios do IE. A energia sai suja do alternador e é limpa e convertida numa subestação a céu aberto, montada com peças soltas ao lado da usina.',
   links:[['gerOleos','Óleos da usina']],
   graph:{from:'energia',ids:['alt','cabo','regT','trafo','disj','secc','saida']},
   text:[['Balanço de carga','A geração precisa acompanhar o consumo. Consumo acima: máquinas lentas e fios derretendo, como no IE, e transformadores aquecendo até pegar fogo. Geração acima: a energia acumula, as baterias enchem e a rede entra em sobrecarga. Alívio: desviar o vapor para o condensador, um banco de resistências ou baixar o reator.'],

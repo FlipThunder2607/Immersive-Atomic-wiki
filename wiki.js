@@ -126,7 +126,7 @@ const children=p=>{const kids=pages.filter(q=>q.parent===p.id);return kids.lengt
 const statusKey=()=>STATUS.map(st=>`<div class="sk"><span class="dot st-${slug(st)}"></span><span><b>${esc(T(st))}</b><small>${esc(T(MEANING[st]))}</small></span></div>`).join('');
 // ---------- pages ----------
 function home(){const h=LANG==='en'&&EN.home?{...W.home,...EN.home}:W.home,meta=G.meta||{};
-  return `<div class="crumb">${T('Início')}</div><h2 class="title">Immersive Atomic</h2><p class="lead">${esc(h.lead)}</p>
+  return `<div class="crumb">${T('Início')}</div><div class="home-head"><img class="home-logo" src="recursos/logo.png" alt="Immersive Atomic"><h2 class="title">Immersive Atomic</h2></div><p class="lead">${esc(h.lead)}</p>
   <h3 class="sec">${T('Progresso')}</h3><p class="body">${T('Versão')} ${esc(meta.version)} · ${T('próxima')}: ${esc(LANG==='en'?T(meta.next):clean(meta.next))} · ${T('atualizado em')} ${esc(meta.updated)}</p>${progress()}
   <h3 class="sec">${T('O que o mod traz')}</h3><div class="feat">${h.features.map(([t,d])=>`<div><h4>${esc(t)}</h4>${esc(d)}</div>`).join('')}</div>
   <h3 class="sec">${T('Legenda das cores')}</h3><div class="status-key">${statusKey()}</div>
@@ -196,7 +196,7 @@ function menu(cur){const nav=document.querySelector('nav.side'),root=q=>q.parent
     return `<div class="topic${open?' open':''}${t===cur?' on':''}"><div class="t-row"><a class="t-link" href="#/${t.id}">${dot(t)}<span class="t-txt"><b>${label(t)}</b>${t.desc?`<small>${esc(t.desc)}</small>`:''}</span></a>${kids.length?`<button class="tog" type="button" data-id="${t.id}" aria-expanded="${open}" aria-label="${T(open?'Fechar':'Abrir')} ${esc(t.title)}">${open?'▾':'▸'}</button>`:''}</div>
       ${kids.length&&open?`<div class="t-kids">${secs.map(sec=>`${sec?`<div class="sub">${esc(T(sec))}</div>`:''}${kids.filter(k=>(k.section||'')===sec).map(kid).join('')}`).join('')}</div>`:''}</div>`;};
   const groups=[...new Set(pages.filter(q=>q.group).map(q=>q.group))];
-  nav.innerHTML=`<a class="brand" href="#/inicio"><h1>Immersive Atomic</h1></a><div class="ver">${T('Addon do Immersive Engineering')} · ${esc(G.meta.version)}</div>
+  nav.innerHTML=`<a class="brand" href="#/inicio"><img class="logo" src="recursos/logo.png" alt=""><h1>Immersive Atomic</h1></a><div class="ver">${T('Addon do Immersive Engineering')} · ${esc(G.meta.version)}</div>
     <a class="home${cur&&cur.home?' on':''}" href="#/inicio"><span class="ico">⌂</span>${T('Início')}</a>
     ${groups.map(g=>`<div class="grp">${esc(T(g))}</div>${pages.filter(q=>q.group===g).map(topic).join('')}`).join('')}
     <div class="side-key full"><b>${T('Legenda das cores')}</b>${statusKey()}<div class="kinds"><span><span class="ico">⚙</span>${T('máquina')}</span><span><span class="ico">◇</span>${T('visão geral')}</span></div></div>`;
