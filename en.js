@@ -23,7 +23,7 @@ ui:{
   'Buscar…':'Search…','Buscar no catálogo':'Search the catalog','Todos':'All','Nada encontrado.':'Nothing found.',
   'Fechar':'Close','Abrir':'Open','Addon do Immersive Engineering':'Immersive Engineering addon','máquina':'machine','visão geral':'overview',
   'Modelo 3D de':'3D model of','Leva':'Takes','Só na estação':'Station only','Módulo: Braço robótico':'Robotic arm module','Módulo: Cabeçote de solda':'Welding head module','Módulo: Atuador de prensagem':'Press actuator module','Módulo: Ferramenta de usinagem':'Machining tool module','Módulo: Alimentador':'Feeder module','Módulo: Pick-and-place':'Pick-and-place module','Módulo: Forno compacto':'Compact oven module','Módulo: Inspeção óptica':'Optical inspection module','Módulo: Inspeção não destrutiva':'Nondestructive inspection module','Gabarito: Combustível':'Fuel jig','Gabarito: Reator':'Reactor jig','Gabarito: Eletrônicos':'Electronics jig','Gabarito: Turbina':'Turbine jig','Funciona no jogo':'Works in the game','A refazer':'To be redone','Funciona no jogo, mas vai ser refeito':'Works in the game, but will be redone','Sendo feito agora':'Being made now','Existe no jogo, mas ainda não funciona':'In the game, but does not work yet','Já decidido, mas ainda não está no jogo':'Decided, but not in the game yet','Uma possibilidade, ainda não decidida':'A possibility, not decided yet','Nada definido ainda':'Nothing decided yet','Idioma':'Language','Linha principal':'Main line','Insumos':'Supplies','Resíduos':'Waste',
-  'Explore os processos do Immersive Nuclear. Passe o mouse para ver a receita; clique para fixar os detalhes.':'Explore the processes of Immersive Nuclear. Hover to see the recipe; click to pin the details.',
+  'Explore os processos do Immersive Atomic. Passe o mouse para ver a receita; clique para fixar os detalhes.':'Explore the processes of Immersive Atomic. Hover to see the recipe; click to pin the details.',
   'Buscar item ou máquina':'Search item or machine','Buscar item ou máquina…':'Search item or machine…','Diminuir zoom':'Zoom out','Aumentar zoom':'Zoom in',
   'Ver tudo':'Show all','Processo':'Process','Insumo':'Supply','Resíduo':'Waste','Reuso':'Reuse',
   'Mapa de processos. Use as barras de rolagem, arraste o fundo ou use os botões de navegação.':'Process map. Use the scroll bars, drag the background or use the navigation buttons.',
@@ -258,10 +258,10 @@ pages:{
     text:[['Warnings already in the game','Slurry, crude solution and effluent: corrosive and radioactive (weak). Solvent: flammable. Concentrate and yellowcake: radioactive (weak) and toxic if inhaled. Cake and agglomerate: traces of radioactivity. Sulfuric acid: corrosive and oxidizer. Steam: hot.']]},
   catalogo:{title:'Item and fluid catalog',desc:'Every item and fluid',short:'Catalog'},
   creditos:{title:'Credits',desc:'The original mod and its authors',
-    lead:'Immersive Nuclear is an addon: it only exists because of Immersive Engineering, which gives it the blocks of the structures, the machines that make the supplies, the look and the way multiblocks are built.',
+    lead:'Immersive Atomic is an addon: it only exists because of Immersive Engineering, which gives it the blocks of the structures, the machines that make the supplies, the look and the way multiblocks are built.',
     refs:[['Immersive Engineering','The original mod, made by BluSunrize and Damien A.W. Hazard, together with the project\'s other contributors. Version used as the base: 0.12-98, for Minecraft 1.12.2.',
         [['Source code on GitHub','https://github.com/BluSunrize/ImmersiveEngineering'],['CurseForge page','https://www.curseforge.com/minecraft/mc-mods/immersive-engineering']]],
-      ['Immersive Nuclear','Addon made and maintained by FlipThunder2607.',[]]]}
+      ['Immersive Atomic','Addon made and maintained by FlipThunder2607.',[]]]}
 },
 nodes:{
   u:['Uranium powder • IE','Uranium ore → IE Crusher → uranium powder.','Raw resource of the line; not enriched uranium. 16 per batch of the chemical processing.'],

@@ -1,4 +1,4 @@
-/* Immersive Nuclear wiki: page tree and texts. The machines, items and fluids of the purification line come from
+/* Immersive Atomic wiki: page tree and texts. The machines, items and fluids of the purification line come from
    recursos/itens-e-fluidos/progressao/dados.js (IN_GRAPH, updated every version); this file only says which nodes
    each page shows and adds the texts. The planned topics (enrichment onwards) have their own small graphs here, built
    from docs/PLANEJAMENTO-INICIAL.md, docs/CADEIA-URANIO-ATE-COMBUSTIVEL.md (the machines of enrichment and fuel),
@@ -1103,10 +1103,10 @@ const pages=[
   text:[['Avisos que já existem','Polpa, solução bruta e efluente: corrosivo e radioativo (fraco). Solvente: inflamável. Concentrado e yellowcake: radioativo (fraco) e tóxico se inalado. Torta e aglomerado: traços radioativos. Ácido sulfúrico: corrosivo e oxidante. Vapor: quente.']]},
 {id:'catalogo',group:'Referência',desc:'Todos os itens e fluidos',short:'Catálogo',title:'Catálogo de itens e fluidos',catalog:true},
 {id:'creditos',group:'Referência',desc:'O mod original e os autores',title:'Créditos',
-  lead:'O Immersive Nuclear é um addon: ele só existe por causa do Immersive Engineering, de onde vêm os blocos das estruturas, as máquinas que fazem os insumos, o visual e o jeito de construir multiblocos.',
+  lead:'O Immersive Atomic é um addon: ele só existe por causa do Immersive Engineering, de onde vêm os blocos das estruturas, as máquinas que fazem os insumos, o visual e o jeito de construir multiblocos.',
   refs:[['Immersive Engineering','Mod original, criado por BluSunrize e Damien A.W. Hazard, com os demais colaboradores do projeto. Versão usada como base: 0.12-98, para o Minecraft 1.12.2.',
       [['Código-fonte no GitHub','https://github.com/BluSunrize/ImmersiveEngineering'],['Página no CurseForge','https://www.curseforge.com/minecraft/mc-mods/immersive-engineering']]],
-    ['Immersive Nuclear','Addon criado e mantido por FlipThunder2607.',[]]]}
+    ['Immersive Atomic','Addon criado e mantido por FlipThunder2607.',[]]]}
 ];
 return {pages,
   home:{lead:'Um ecossistema nuclear completo no estilo do Immersive Engineering: do minério de urânio ao combustível, do reator à geração de energia, com máquinas multibloco animadas, processos por lotes e automação feita pelo jogador.',

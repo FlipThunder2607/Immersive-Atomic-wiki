@@ -1,6 +1,8 @@
-# Immersive Nuclear wiki
+# Immersive Atomic wiki
 
-Wiki of [Immersive Nuclear](https://github.com/FlipThunder2607/Immersive-Nuclear), an Immersive Engineering addon for
+*Formerly Immersive Nuclear.*
+
+Wiki of [Immersive Atomic](https://github.com/FlipThunder2607/Immersive-Nuclear), an Immersive Engineering addon for
 Minecraft 1.12.2 about the nuclear fuel cycle, from uranium ore to the reactor.
 
 **Read it here:** https://flipthunder2607.github.io/Immersive-Nuclear-wiki/
@@ -45,7 +47,7 @@ It is a static site: open `index.html` in a browser, no server or build step nee
 
 ## Credits
 
-Immersive Nuclear is an addon for [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering) by
+Immersive Atomic is an addon for [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering) by
 BluSunrize and Damien A.W. Hazard. The 3D models and icons use Immersive Engineering's textures, which stay under its
 own license; see the wiki's credits page.
 

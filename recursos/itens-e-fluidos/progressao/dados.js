@@ -1,4 +1,4 @@
-/* Progress map of Immersive Nuclear. Source: docs/CATALOGO-ITENS-E-MAQUINAS.md and the mod's code.
+/* Progress map of Immersive Atomic. Source: docs/CATALOGO-ITENS-E-MAQUINAS.md and the mod's code.
    UPDATE AT THE END OF EVERY VERSION: meta (version, date), each node's status and its recipe/info text.
    Statuses: 'No jogo' (works in the game), 'Registrado' (exists, nothing uses it yet), 'Definido' (process agreed, no
    code yet), 'Previsto' (planned, details open), 'Em aberto' (undecided); 'IE' and 'Vanilla' are outside the mod.

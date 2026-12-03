@@ -1,4 +1,4 @@
-/* Immersive Nuclear wiki: the mod's HUD finish. Brushed graphite plates (gui_grafite.py: plate 58, frame 104/106/110),
+/* Immersive Atomic wiki: the mod's HUD finish. Brushed graphite plates (gui_grafite.py: plate 58, frame 104/106/110),
    steel frames, dark IE wells, ivory text and IE gold for accents. The map's own greenish colours (progressao/mapa.css,
    still used by the guide) are overridden at the end of this file, for the wiki only. */
 :root{--bg:#161719;--panel:#2c2d30;--side:#313236;--plate:#3a3b3e;--card:#3a3b3e;--well:#1a1b1d;--line:#121314;--edge:#686a6e;--hi:#8a8c90;--lo:#232427;

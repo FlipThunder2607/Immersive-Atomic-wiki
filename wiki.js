@@ -1,5 +1,5 @@
 (()=>{'use strict';
-// Immersive Nuclear wiki: hash routes (#/page-id), the side menu, and one page at a time. Each page with a graph mounts
+// Immersive Atomic wiki: hash routes (#/page-id), the side menu, and one page at a time. Each page with a graph mounts
 // its own map with IN_MAP_MOUNT (progressao/mapa.js); cards and infobox come from the same nodes.
 // Two languages: Portuguese (the source texts) and English (en.js); the switch sits in the top right corner.
 const W=IN_WIKI,EN=window.IN_WIKI_EN||{},BASE='recursos/itens-e-fluidos/',CATALOG=null;
@@ -126,7 +126,7 @@ const children=p=>{const kids=pages.filter(q=>q.parent===p.id);return kids.lengt
 const statusKey=()=>STATUS.map(st=>`<div class="sk"><span class="dot st-${slug(st)}"></span><span><b>${esc(T(st))}</b><small>${esc(T(MEANING[st]))}</small></span></div>`).join('');
 // ---------- pages ----------
 function home(){const h=LANG==='en'&&EN.home?{...W.home,...EN.home}:W.home,meta=G.meta||{};
-  return `<div class="crumb">${T('Início')}</div><h2 class="title">Immersive Nuclear</h2><p class="lead">${esc(h.lead)}</p>
+  return `<div class="crumb">${T('Início')}</div><h2 class="title">Immersive Atomic</h2><p class="lead">${esc(h.lead)}</p>
   <h3 class="sec">${T('Progresso')}</h3><p class="body">${T('Versão')} ${esc(meta.version)} · ${T('próxima')}: ${esc(LANG==='en'?T(meta.next):clean(meta.next))} · ${T('atualizado em')} ${esc(meta.updated)}</p>${progress()}
   <h3 class="sec">${T('O que o mod traz')}</h3><div class="feat">${h.features.map(([t,d])=>`<div><h4>${esc(t)}</h4>${esc(d)}</div>`).join('')}</div>
   <h3 class="sec">${T('Legenda das cores')}</h3><div class="status-key">${statusKey()}</div>
@@ -147,7 +147,7 @@ function render(){const id=(location.hash.match(/^#\/([\w-]+)/)||[])[1]||'inicio
   main.innerHTML=p.home?home():p.catalog?catalog(p):p.machine?machine(p):topic(p);
   const g=graphOf(p),host=main.querySelector('#in-progress');
   if(g&&host){const fitZoom=Math.min(1,(host.clientWidth-8)/g.width),link=n=>n.page&&n.page!==p.id?'#/'+n.page:n.kind==='machine'&&machinePage.get(n.id)&&machinePage.get(n.id)!==p?'#/'+machinePage.get(n.id).id:null;
-    map=IN_MAP_MOUNT(host,g,g.full?{base:BASE,catalog:CATALOG,t:T,title:T('Organograma da purificação'),intro:T('Explore os processos do Immersive Nuclear. Passe o mouse para ver a receita; clique para fixar os detalhes.'),lanes:g.lanes,views:VIEWS.map(v=>({...v,label:T(v.label)})),link}:{base:BASE,catalog:CATALOG,t:T,title:T(p.machine?'Entradas e saídas':'Organograma'),
+    map=IN_MAP_MOUNT(host,g,g.full?{base:BASE,catalog:CATALOG,t:T,title:T('Organograma da purificação'),intro:T('Explore os processos do Immersive Atomic. Passe o mouse para ver a receita; clique para fixar os detalhes.'),lanes:g.lanes,views:VIEWS.map(v=>({...v,label:T(v.label)})),link}:{base:BASE,catalog:CATALOG,t:T,title:T(p.machine?'Entradas e saídas':'Organograma'),
       intro:T('Passe o mouse para ver a receita; clique para fixar os detalhes.'),lanes:g.lanes,views:[],start:null,height:Math.round(Math.min(630,Math.max(230,g.height*fitZoom+6))),link});}
   if(p.machine){const n=nodeOf(p.machine),cv=main.querySelector('.infobox canvas');if(cv)IN_SPIN_MODEL(cv,n.model,main.querySelector('.turn'));}
   if(g&&!p.home)main.insertAdjacentHTML('beforeend',(p.hazardTable?hazardTable(p.hazardTable):'')+(p.noCards?'':cards(g.nodes))+(p.links||[]).map(([to,t])=>`<p class="body"><a href="#/${to}">${esc(t)} →</a></p>`).join('')+alsoUsed(p)+children(p));
@@ -156,7 +156,7 @@ function render(){const id=(location.hash.match(/^#\/([\w-]+)/)||[])[1]||'inicio
   main.querySelectorAll('.card canvas').forEach(c=>IN_RENDER_MODEL(c,c.dataset.model));
   menu(p);langSwitch();document.querySelector('.menu-btn').textContent='☰ '+T('Tópicos');
   document.documentElement.lang=LANG==='en'?'en':'pt-BR';
-  document.title=(p.home?'':p.title+' · ')+'Immersive Nuclear wiki';window.scrollTo(0,0);document.body.classList.remove('menu');}
+  document.title=(p.home?'':p.title+' · ')+'Immersive Atomic wiki';window.scrollTo(0,0);document.body.classList.remove('menu');}
 function catalogFilter(main){const out=main.querySelector('#cat'),input=main.querySelector('input');let st='';
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   // the planned topics' own things (not IE's, not the map's), each name once
@@ -196,7 +196,7 @@ function menu(cur){const nav=document.querySelector('nav.side'),root=q=>q.parent
     return `<div class="topic${open?' open':''}${t===cur?' on':''}"><div class="t-row"><a class="t-link" href="#/${t.id}">${dot(t)}<span class="t-txt"><b>${label(t)}</b>${t.desc?`<small>${esc(t.desc)}</small>`:''}</span></a>${kids.length?`<button class="tog" type="button" data-id="${t.id}" aria-expanded="${open}" aria-label="${T(open?'Fechar':'Abrir')} ${esc(t.title)}">${open?'▾':'▸'}</button>`:''}</div>
       ${kids.length&&open?`<div class="t-kids">${secs.map(sec=>`${sec?`<div class="sub">${esc(T(sec))}</div>`:''}${kids.filter(k=>(k.section||'')===sec).map(kid).join('')}`).join('')}</div>`:''}</div>`;};
   const groups=[...new Set(pages.filter(q=>q.group).map(q=>q.group))];
-  nav.innerHTML=`<a class="brand" href="#/inicio"><h1>Immersive Nuclear</h1></a><div class="ver">${T('Addon do Immersive Engineering')} · ${esc(G.meta.version)}</div>
+  nav.innerHTML=`<a class="brand" href="#/inicio"><h1>Immersive Atomic</h1></a><div class="ver">${T('Addon do Immersive Engineering')} · ${esc(G.meta.version)}</div>
     <a class="home${cur&&cur.home?' on':''}" href="#/inicio"><span class="ico">⌂</span>${T('Início')}</a>
     ${groups.map(g=>`<div class="grp">${esc(T(g))}</div>${pages.filter(q=>q.group===g).map(topic).join('')}`).join('')}
     <div class="side-key full"><b>${T('Legenda das cores')}</b>${statusKey()}<div class="kinds"><span><span class="ico">⚙</span>${T('máquina')}</span><span><span class="ico">◇</span>${T('visão geral')}</span></div></div>`;
