@@ -20,7 +20,7 @@ const shotKey=(id,W,H,yaw)=>'inm3|'+id+'|'+(IN_MODELS[id].quads.length)+'|'+W+'x
 function paint(canvas,pic){const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(pic,0,0);canvas.dataset.rendered='true';}
 function pump(){if(pumping||!queue.length)return;pumping=true;requestAnimationFrame(()=>{pumping=false;const job=queue[0];let done=true;try{done=job();}catch(e){done=true;}if(done)queue.shift();pump();});}
 // drawModel returns step(ms): draws the next faces for about that long and answers whether the picture is finished
-function drawModel(target,model,images,yaw,id){const ctx=target.getContext('2d'),W=target.width,H=target.height;ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;
+function drawModel(target,model,images,yaw,id,view){const ctx=target.getContext('2d'),W=target.width,H=target.height;ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;
 // Our machines come from Blockbench with the front on -Z: turned half round so they face the viewer, like IE's.
 // The Metal Extractor was modelled facing the other way (front on +Z), so it already does.
 if((model.source||'').endsWith('.bbmodel')&&id!=='m35')yaw+=Math.PI;
@@ -29,11 +29,12 @@ const proj=p=>{const x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy;return [x,-p[1]*cp+z*sp
 let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
 const faces=model.quads.map(q=>{const pts=q.p.map(proj);pts.forEach(p=>{xmin=Math.min(xmin,p[0]);xmax=Math.max(xmax,p[0]);ymin=Math.min(ymin,p[1]);ymax=Math.max(ymax,p[1]);});return {q,pts,z:pts.reduce((a,p)=>a+p[2],0)/4};}).sort((a,b)=>a.z-b.z);
 const scale=Math.min((W-18)/(xmax-xmin),(H-16)/(ymax-ymin)),ox=(W-(xmax-xmin)*scale)/2-xmin*scale,oy=(H-(ymax-ymin)*scale)/2-ymin*scale;
-let next=0;return ms=>{const end=performance.now()+ms;while(next<faces.length){if(next%32===0&&performance.now()>end)return false;const {q,pts}=faces[next++];const im=images[q.t];if(!im)continue;const p=pts.map(v=>[ox+v[0]*scale,oy+v[1]*scale]);const u=q.uv.map(v=>[v[0]*im.width,v[1]*im.height]);const ux=u[1][0]-u[0][0],uy=u[1][1]-u[0][1],vx=u[3][0]-u[0][0],vy=u[3][1]-u[0][1],det=ux*vy-uy*vx;if(Math.abs(det)<1e-8)continue;
+const vz=view?view.z:1,vx0=view?view.x:0,vy0=view?view.y:0;
+let next=0;return ms=>{const end=performance.now()+ms;while(next<faces.length){if(next%32===0&&performance.now()>end)return false;const {q,pts}=faces[next++];const im=images[q.t];if(!im)continue;const p=pts.map(v=>[W/2+(ox+v[0]*scale-W/2)*vz+vx0,H/2+(oy+v[1]*scale-H/2)*vz+vy0]);const u=q.uv.map(v=>[v[0]*im.width,v[1]*im.height]);const ux=u[1][0]-u[0][0],uy=u[1][1]-u[0][1],vx=u[3][0]-u[0][0],vy=u[3][1]-u[0][1],det=ux*vy-uy*vx;if(Math.abs(det)<1e-8)continue;
 const ax=p[1][0]-p[0][0],ay=p[1][1]-p[0][1],bx=p[3][0]-p[0][0],by=p[3][1]-p[0][1];const A=(ax*vy-bx*uy)/det,B=(ay*vy-by*uy)/det,C=(bx*ux-ax*vx)/det,D=(by*ux-ay*vx)/det;
 ctx.save();ctx.beginPath();p.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.clip();ctx.setTransform(A,B,C,D,p[0][0]-A*u[0][0]-C*u[0][1],p[0][1]-B*u[0][0]-D*u[0][1]);ctx.drawImage(im,0,0);ctx.restore();}
 return true;};}
-function renderModel(canvas,id,yaw=-.78,live=false){const model=IN_MODELS[id];if(!model)return;const W=canvas.width,H=canvas.height,key=shotKey(id,W,H,yaw);
+function renderModel(canvas,id,yaw=-.78,live=false){const model=IN_MODELS[id];if(!model)return;if(live&&live.z){const view=live;loadModel(id).then(images=>{if(canvas.isConnected){drawModel(canvas,model,images,yaw,id,view)(Infinity);canvas.dataset.rendered='true';}});return;}const W=canvas.width,H=canvas.height,key=shotKey(id,W,H,yaw);
 if(shots.has(key)){paint(canvas,shots.get(key));return;}
 // dragging: drawn straight away, not kept (every angle would be a new picture)
 if(live){loadModel(id).then(images=>{if(canvas.isConnected){drawModel(canvas,model,images,yaw,id)(Infinity);canvas.dataset.rendered='true';}});return;}
@@ -46,7 +47,22 @@ loadModel(id).then(images=>{let off=null,step=null;queue.push(()=>{if(shots.has(
   shots.set(key,off);if(W<=300)try{localStorage.setItem(key,off.toDataURL());}catch(e){}   // the small ones; the big infobox views stay in memory only
   if(canvas.isConnected)paint(canvas,off);return true;});pump();});}
 // Drag (or the turn button) rotates a model canvas
-function spinModel(canvas,id,button){let angle=-.78,px=null;renderModel(canvas,id,angle);if(button)button.onclick=()=>{angle+=Math.PI/2;renderModel(canvas,id,angle)};canvas.onpointerdown=e=>{px=e.clientX;canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(px!==null){angle+=(e.clientX-px)/110;px=e.clientX;renderModel(canvas,id,angle,true)}};canvas.onpointerup=canvas.onpointercancel=()=>px=null;}
+function spinModel(canvas,id,button,zoomIn,zoomOut){let angle=-.78,px=null,py=null,pan=false;const v={z:1,x:0,y:0};
+const plain=()=>v.z===1&&!v.x&&!v.y,draw=(live)=>renderModel(canvas,id,angle,plain()?live:{...v});
+const at=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height];};
+// zoom by f keeping the canvas point (mx,my) where it is
+const zoom=(f,mx=canvas.width/2,my=canvas.height/2)=>{const z=Math.max(1,Math.min(6,v.z*f)),k=z/v.z,cx=canvas.width/2,cy=canvas.height/2;
+  v.x=(mx-cx)-((mx-cx)-v.x)*k;v.y=(my-cy)-((my-cy)-v.y)*k;v.z=z;if(z===1){v.x=0;v.y=0;}draw(true);};
+draw(false);
+if(button)button.onclick=()=>{angle+=Math.PI/2;draw(false)};
+if(zoomIn)zoomIn.onclick=()=>zoom(1.25);if(zoomOut)zoomOut.onclick=()=>zoom(1/1.25);
+canvas.addEventListener('wheel',e=>{e.preventDefault();const [mx,my]=at(e);zoom(e.deltaY<0?1.15:1/1.15,mx,my);},{passive:false});
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.ondblclick=()=>{v.z=1;v.x=0;v.y=0;draw(false);};
+canvas.onpointerdown=e=>{px=e.clientX;py=e.clientY;pan=e.button===2||e.shiftKey;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(px===null)return;if(pan&&v.z>1){const r=canvas.getBoundingClientRect(),k=canvas.width/r.width;v.x+=(e.clientX-px)*k;v.y+=(e.clientY-py)*k;}
+  else if(!pan)angle+=(e.clientX-px)/110;px=e.clientX;py=e.clientY;draw(true)};
+canvas.onpointerup=canvas.onpointercancel=()=>{px=null;if(plain())draw(false);};}
 function mount(host,G,options={}){const o={...GUIDE,...options},byId=new Map(G.nodes.map(n=>[n.id,n]));let zoom=.65,pinned=false,selected=null,hideTimer;
 // o.t translates the interface texts (the wiki's language switch); the guide keeps Portuguese
 const T=o.t||(x=>x),off=new AbortController(),src=p=>/^(data:|https?:)/.test(p)?p:o.base+p;

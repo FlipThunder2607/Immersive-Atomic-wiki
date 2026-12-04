@@ -12,6 +12,8 @@ const MEANING={'No jogo':'Funciona no jogo','A refazer':'Funciona no jogo, mas v
 
 // ---------- language ----------
 const store={get(){try{return localStorage.getItem('in-wiki-lang')}catch(e){return null}},set(v){try{localStorage.setItem('in-wiki-lang',v)}catch(e){}}};
+const themeStore={get(){try{return localStorage.getItem('in-wiki-theme')}catch(e){return null}},set(v){try{localStorage.setItem('in-wiki-theme',v)}catch(e){}}};
+let THEME=themeStore.get()||'premium';document.documentElement.classList.toggle('premium',THEME==='premium');   // the premium theme (wiki_tema_IA.py) or the plain grey one
 let LANG=store.get()||((navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en');
 // Interface strings are looked up by their Portuguese text; anything without a translation stays in Portuguese
 const T=s=>LANG==='en'&&EN.ui&&EN.ui[s]!=null?EN.ui[s]:s;
@@ -127,12 +129,21 @@ const statusKey=()=>STATUS.map(st=>`<div class="sk"><span class="dot st-${slug(s
 // ---------- pages ----------
 function home(){const h=LANG==='en'&&EN.home?{...W.home,...EN.home}:W.home,meta=G.meta||{};
   return `<div class="crumb">${T('Início')}</div><div class="home-head"><img class="home-logo" src="recursos/logo.png" alt="Immersive Atomic"><h2 class="title">Immersive Atomic</h2></div><p class="lead">${esc(h.lead)}</p>
-  <h3 class="sec">${T('Progresso')}</h3><p class="body">${T('Versão')} ${esc(meta.version)} · ${T('próxima')}: ${esc(LANG==='en'?T(meta.next):clean(meta.next))} · ${T('atualizado em')} ${esc(meta.updated)}</p>${progress()}
+  ${startHere(h.start)}
   <h3 class="sec">${T('O que o mod traz')}</h3><div class="feat">${h.features.map(([t,d])=>`<div><h4>${esc(t)}</h4>${esc(d)}</div>`).join('')}</div>
-  <h3 class="sec">${T('Legenda das cores')}</h3><div class="status-key">${statusKey()}</div>
-  <h3 class="sec">${T('Tópicos')}</h3><div class="kids">${pages.filter(p=>!p.parent&&!p.home).sort((a,b)=>lineOf(a)-lineOf(b)).map(p=>`<a href="#/${p.id}">${esc(p.title)}${tagChip(p.tag)}</a>`).join('')}</div>`;}
+  <h3 class="sec">${T('Tópicos')}</h3><div class="kids">${pages.filter(p=>!p.parent&&!p.home).sort((a,b)=>lineOf(a)-lineOf(b)).map(p=>`<a href="#/${p.id}">${esc(p.title)}${tagChip(p.tag)}</a>`).join('')}</div>
+  <h3 class="sec">${T('Progresso')}</h3><p class="body">${T('Versão')} ${esc(meta.version)} · ${T('próxima')}: ${esc(LANG==='en'?T(meta.next):clean(meta.next))} · ${T('atualizado em')} ${esc(meta.updated)}</p>${progress()}
+  <h3 class="sec">${T('Legenda das cores')}</h3><div class="status-key">${statusKey()}</div>`;}
+// "Getting started" on the home page: what the mod is, what to have from IE, the first steps and the whole path.
+// A stage of the path takes the colour of its topic's status (IE colour for the ore, which comes from IE).
+function startHere(s){if(!s)return'';
+  const stOf=id=>{const q=pageById.get(id);return q?(q.status||TAG_STATUS[q.tag]||'Em aberto'):'ie';};
+  return `<section class="start"><h3 class="sec">${T('Comece aqui')}</h3><p class="body">${esc(s.what)}</p><p class="body before">${esc(s.before)}</p>
+  <h4 class="sub-sec">${T('As linhas do mod')}</h4><ol class="steps">${s.steps.map(([t,d,to])=>{const q=pageById.get(to);return `<li><a href="#/${to}"><b>${esc(t)}${q?tagChip(q.tag):''}</b><span>${esc(d)}</span></a></li>`;}).join('')}</ol>
+  <h4 class="sub-sec">${T('O caminho completo')}</h4><div class="path">${s.path.map(([t,to])=>{const st=stOf(to);const cls=st==='ie'?'st-ie':'st-'+slug(st);
+    return to?`<a class="stage ${cls}" href="#/${to}" title="${esc(st==='ie'?'':T(st))}">${esc(t)}</a>`:`<span class="stage ${cls}">${esc(t)}</span>`;}).join('<span class="arrow">→</span>')}</div></section>`;}
 function machine(p){const n=nodeOf(p.machine);
-  return `${crumb(p)}<aside class="infobox"><div class="ib-model">${n.model?`<canvas width="520" height="360" aria-label="${T('Modelo 3D. Arraste para girar.')}"></canvas><button class="turn">${T('Girar 90°')}</button>`:n.concept?`<img src="${encodeURI(src(n.concept))}" alt="${T('Conceito')}" ${gone}>`:'<span class="q">⚙</span>'}</div>
+  return `${crumb(p)}<aside class="infobox"><div class="ib-model">${n.model?`<canvas width="520" height="360" aria-label="${T('Modelo 3D. Arraste para girar.')}"></canvas><span class="ib-zoom"><button class="zin" title="${T('Aproximar (roda do mouse)')}">+</button><button class="zout" title="${T('Afastar')}">−</button></span><button class="turn">${T('Girar 90°')}</button>`:n.concept?`<img src="${encodeURI(src(n.concept))}" alt="${T('Conceito')}" ${gone}>`:'<span class="q">⚙</span>'}</div>
     <table><tr><th colspan="2">${esc(p.title)}</th></tr><tr><td>${T('Situação')}</td><td>${statusChip(n.status)}</td></tr>${(p.facts||[]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table></aside>
   <h2 class="title">${esc(p.title)}${tagChip(p.tag)}</h2><p class="lead">${esc(p.lead)}</p>
   <h3 class="sec">${T('Receita / lote')}</h3><p class="body">${esc(n.recipe)}</p><h3 class="sec">${T('Como funciona')}</h3><p class="body">${esc(n.info)}</p>
@@ -144,17 +155,18 @@ function catalog(p){return `${crumb(p)}<h2 class="title">${esc(p.title)}</h2><p 
 let map=null;
 function render(){const id=(location.hash.match(/^#\/([\w-]+)/)||[])[1]||'inicio',p=pageById.get(id)||pageById.get('inicio'),main=document.querySelector('main');
   if(map){map.destroy();map=null;}
+  const rootOf=q=>q.parent&&pageById.get(q.parent)?rootOf(pageById.get(q.parent)):q;document.body.dataset.topic=p.home?'inicio':rootOf(p).id;   // the topic's wallpaper (wiki_tema_IA.py)
   main.innerHTML=p.home?home():p.catalog?catalog(p):p.machine?machine(p):topic(p);
   const g=graphOf(p),host=main.querySelector('#in-progress');
   if(g&&host){const fitZoom=Math.min(1,(host.clientWidth-8)/g.width),link=n=>n.page&&n.page!==p.id?'#/'+n.page:n.kind==='machine'&&machinePage.get(n.id)&&machinePage.get(n.id)!==p?'#/'+machinePage.get(n.id).id:null;
     map=IN_MAP_MOUNT(host,g,g.full?{base:BASE,catalog:CATALOG,t:T,title:T('Organograma da purificação'),intro:T('Explore os processos do Immersive Atomic. Passe o mouse para ver a receita; clique para fixar os detalhes.'),lanes:g.lanes,views:VIEWS.map(v=>({...v,label:T(v.label)})),link}:{base:BASE,catalog:CATALOG,t:T,title:T(p.machine?'Entradas e saídas':'Organograma'),
       intro:T('Passe o mouse para ver a receita; clique para fixar os detalhes.'),lanes:g.lanes,views:[],start:null,height:Math.round(Math.min(630,Math.max(230,g.height*fitZoom+6))),link});}
-  if(p.machine){const n=nodeOf(p.machine),cv=main.querySelector('.infobox canvas');if(cv)IN_SPIN_MODEL(cv,n.model,main.querySelector('.turn'));}
+  if(p.machine){const n=nodeOf(p.machine),cv=main.querySelector('.infobox canvas');if(cv){IN_SPIN_MODEL(cv,n.model,main.querySelector('.turn'),main.querySelector('.ib-zoom .zin'),main.querySelector('.ib-zoom .zout'));cv.title=T('Arraste para girar · roda do mouse para zoom · botão direito ou Shift para mover · duplo clique volta');}}
   if(g&&!p.home)main.insertAdjacentHTML('beforeend',(p.hazardTable?hazardTable(p.hazardTable):'')+(p.noCards?'':cards(g.nodes))+(p.links||[]).map(([to,t])=>`<p class="body"><a href="#/${to}">${esc(t)} →</a></p>`).join('')+alsoUsed(p)+children(p));
   if(!g&&!p.home&&!p.catalog&&!p.machine)main.insertAdjacentHTML('beforeend',children(p));   // a topic with no chart of its own still lists its pages
   if(p.catalog)catalogFilter(main);
   main.querySelectorAll('.card canvas').forEach(c=>IN_RENDER_MODEL(c,c.dataset.model));
-  menu(p);langSwitch();document.querySelector('.menu-btn').textContent='☰ '+T('Tópicos');
+  menu(p);langSwitch();themeSwitch();document.querySelector('.menu-btn').textContent='☰ '+T('Tópicos');
   document.documentElement.lang=LANG==='en'?'en':'pt-BR';
   document.title=(p.home?'':p.title+' · ')+'Immersive Atomic wiki';window.scrollTo(0,0);document.body.classList.remove('menu');}
 function catalogFilter(main){const out=main.querySelector('#cat'),input=main.querySelector('input');let st='';
@@ -170,11 +182,20 @@ function catalogFilter(main){const out=main.querySelector('#cat'),input=main.que
   input.oninput=draw;main.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{st=b.dataset.st;main.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));draw();});draw();}
 
 // ---------- language switch (top right corner) ----------
+// First visit: a note under the switches; gone for good once closed or once a switch is used
+const hintStore={seen(){try{return localStorage.getItem('in-wiki-hint')==='1'}catch(e){return true}},done(){try{localStorage.setItem('in-wiki-hint','1')}catch(e){}}};
+const prefsHint=()=>hintStore.seen()?'':`<div class="prefs-hint" role="note"><b>${T('Novo por aqui?')}</b> ${T('Escolha aqui o idioma da wiki e o visual: Padrão, cinza, ou Atômico, com madeira e cobre.')}<button type="button" class="hint-ok">${T('Entendi')}</button></div>`;
+function themeSwitch(){let box=document.querySelector('.theme-sw');
+  if(!box){box=document.createElement('div');box.className='theme-sw';(document.querySelector('nav.side .p-theme-sw')||document.body).append(box);}
+  box.setAttribute('role','group');box.setAttribute('aria-label',T('Tema'));
+  box.innerHTML=[['padrao',T('Padrão')],['premium',T('Atômico')]].map(([k,l])=>`<button type="button" data-theme="${k}"${k===THEME?' class="on" aria-pressed="true"':' aria-pressed="false"'}>${l}</button>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.theme===THEME)return;THEME=b.dataset.theme;themeStore.set(THEME);hintStore.done();
+    document.documentElement.classList.toggle('premium',THEME==='premium');themeSwitch();});}
 function langSwitch(){let box=document.querySelector('.lang');
-  if(!box){box=document.createElement('div');box.className='lang';document.body.append(box);}
+  if(!box){box=document.createElement('div');box.className='lang';(document.querySelector('nav.side .p-lang')||document.body).append(box);}
   box.setAttribute('role','group');box.setAttribute('aria-label',T('Idioma'));
   box.innerHTML=[['pt','PT-BR'],['en','EN']].map(([k,l])=>`<button type="button" data-lang="${k}"${k===LANG?' class="on" aria-pressed="true"':' aria-pressed="false"'}>${l}</button>`).join('');
-  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.lang===LANG)return;LANG=b.dataset.lang;store.set(LANG);build();render();});}
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.lang===LANG)return;LANG=b.dataset.lang;store.set(LANG);hintStore.done();build();render();});}
 
 // ---------- side menu ----------
 // Grouped by 'group' (top-level topics), each topic with its one-line 'desc'; inside a topic the pages are grouped by
@@ -193,13 +214,15 @@ const label=p=>esc(p.short||p.title);
 function menu(cur){const nav=document.querySelector('nav.side'),root=q=>q.parent?root(pageById.get(q.parent)):q;if(cur&&cur.id!==menu.last){opened.add(root(cur).id);menu.last=cur.id;}
   const kid=k=>`<a class="k${k===cur?' on':''}" href="#/${k.id}" title="${esc(k.title)}"><span class="ico">${k.machine||k.icon==='machine'?'⚙':'◇'}</span><span class="k-txt">${label(k)}</span>${dot(k)}</a>`;
   const topic=t=>{const kids=pages.filter(q=>q.parent===t.id),open=opened.has(t.id),secs=[...new Set(kids.map(k=>k.section||''))];
-    return `<div class="topic${open?' open':''}${t===cur?' on':''}"><div class="t-row"><a class="t-link" href="#/${t.id}">${dot(t)}<span class="t-txt"><b>${label(t)}</b>${t.desc?`<small>${esc(t.desc)}</small>`:''}</span></a>${kids.length?`<button class="tog" type="button" data-id="${t.id}" aria-expanded="${open}" aria-label="${T(open?'Fechar':'Abrir')} ${esc(t.title)}">${open?'▾':'▸'}</button>`:''}</div>
+    return `<div class="topic${open?' open':''}${t===cur?' on':''}"><div class="t-row np" data-topic="${t.id}"><a class="t-link" href="#/${t.id}">${dot(t)}<span class="t-txt"><b>${label(t)}</b>${t.desc?`<small>${esc(t.desc)}</small>`:''}</span></a>${kids.length?`<button class="tog" type="button" data-id="${t.id}" aria-expanded="${open}" aria-label="${T(open?'Fechar':'Abrir')} ${esc(t.title)}">${open?'▾':'▸'}</button>`:''}</div>
       ${kids.length&&open?`<div class="t-kids">${secs.map(sec=>`${sec?`<div class="sub">${esc(T(sec))}</div>`:''}${kids.filter(k=>(k.section||'')===sec).map(kid).join('')}`).join('')}</div>`:''}</div>`;};
   const groups=[...new Set(pages.filter(q=>q.group).map(q=>q.group))];
   nav.innerHTML=`<a class="brand" href="#/inicio"><img class="logo" src="recursos/logo.png" alt=""><h1>Immersive Atomic</h1></a><div class="ver">${T('Addon do Immersive Engineering')} · ${esc(G.meta.version)}</div>
+    <div class="prefs"><div class="pref"><span>${T('Idioma')}</span><div class="p-lang"></div></div><div class="pref"><span>${T('Tema')}</span><div class="p-theme-sw"></div></div></div>${prefsHint()}
     <a class="home${cur&&cur.home?' on':''}" href="#/inicio"><span class="ico">⌂</span>${T('Início')}</a>
     ${groups.map(g=>`<div class="grp">${esc(T(g))}</div>${pages.filter(q=>q.group===g).map(topic).join('')}`).join('')}
     <div class="side-key full"><b>${T('Legenda das cores')}</b>${statusKey()}<div class="kinds"><span><span class="ico">⚙</span>${T('máquina')}</span><span><span class="ico">◇</span>${T('visão geral')}</span></div></div>`;
+  const ok=nav.querySelector('.hint-ok');if(ok)ok.onclick=()=>{hintStore.done();ok.parentNode.remove();};
   nav.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{const id=b.dataset.id;opened.has(id)?opened.delete(id):opened.add(id);menu(cur);});}
 document.querySelector('.menu-btn').onclick=()=>document.body.classList.toggle('menu');
 // The side menu's width: drag its right edge (the user: with many topics open it got narrow); kept for the next visit
