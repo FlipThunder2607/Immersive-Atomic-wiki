@@ -120,7 +120,11 @@ function progress(){const topics=topicSteps(),all=topics.flatMap(([,own])=>own);
   <h4 class="sub-sec">${T('Progresso por tópico')}</h4><div class="per-topic">${topics.map(([p,own])=>`<a href="#/${p.id}"><span class="pt-name">${esc(p.short||p.title)}</span>${bar(own,'bar mini')}<span class="pt-pct">${pct(own)}%</span></a>`).join('')}</div>`;}
 const crumb=p=>{const path=[];for(let q=p;q;q=q.parent&&pageById.get(q.parent))path.unshift(q);return `<div class="crumb"><a href="#/inicio">${T('Início')}</a>${path.filter(q=>!q.home).map((q,i,a)=>' › '+(i<a.length-1?`<a href="#/${q.id}">${esc(q.title)}</a>`:esc(q.title))).join('')}</div>`;};
 const text=list=>(list||[]).map(([h,t])=>`<h3 class="sec">${esc(h)}</h3><p class="body">${esc(t)}</p>`).join('');
-const refs=list=>(list||[]).map(([h,t,links])=>`<h3 class="sec">${esc(h)}</h3><p class="body">${esc(t)}</p>${links.map(([l,url])=>`<p class="body"><a href="${encodeURI(url)}" target="_blank" rel="noopener">${esc(l)} ↗</a></p>`).join('')}`).join('');
+const refLinks=links=>links.map(([l,url])=>`<p class="body"><a href="${encodeURI(url)}" target="_blank" rel="noopener">${esc(l)} ↗</a></p>`).join('');
+// A ref marked 'destaque' (the credits' Immersive Engineering) is drawn as a featured panel with its links as buttons
+const refs=list=>(list||[]).map(([h,t,links,kind])=>kind==='destaque'
+  ?`<section class="ref-hero"><div class="rh-badge">⚙</div><div class="rh-body"><small>${T('Feito sobre')}</small><h3>${esc(h)}</h3><p>${esc(t)}</p><div class="rh-links">${links.map(([l,url])=>`<a href="${encodeURI(url)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div></div></section>`
+  :`<h3 class="sec">${esc(h)}</h3><p class="body">${esc(t)}</p>${refLinks(links)}`).join('');
 const alsoUsed=p=>p.alsoUsed&&p.alsoUsed.length?`<h3 class="sec">${T('Também usada em')}</h3><div class="kids">${p.alsoUsed.map(([to,t])=>`<a href="#/${to}">${esc(t)}</a>`).join('')}</div>`:'';
 const children=p=>{const kids=pages.filter(q=>q.parent===p.id);return kids.length?`<h3 class="sec">${T('Nesta seção')}</h3><div class="kids">${kids.map(k=>`<a href="#/${k.id}">${esc(k.title)}${tagChip(k.tag)}</a>`).join('')}</div>`:'';};
 
