@@ -138,14 +138,10 @@ function home(){const h=LANG==='en'&&EN.home?{...W.home,...EN.home}:W.home,meta=
   <h3 class="sec">${T('Tópicos')}</h3><div class="kids">${pages.filter(p=>!p.parent&&!p.home).sort((a,b)=>lineOf(a)-lineOf(b)).map(p=>`<a href="#/${p.id}">${esc(p.title)}${tagChip(p.tag)}</a>`).join('')}</div>
   <h3 class="sec">${T('Progresso')}</h3><p class="body">${T('Versão')} ${esc(meta.version)} · ${T('próxima')}: ${esc(LANG==='en'?T(meta.next):clean(meta.next))} · ${T('atualizado em')} ${esc(meta.updated)}</p>${progress()}
   <h3 class="sec">${T('Legenda das cores')}</h3><div class="status-key">${statusKey()}</div>`;}
-// "Getting started" on the home page: what the mod is, what to have from IE, the first steps and the whole path.
-// A stage of the path takes the colour of its topic's status (IE colour for the ore, which comes from IE).
+// "Getting started" on the home page: what the mod is, what to have from IE and the mod's lines (no status chips: the progress section shows that).
 function startHere(s){if(!s)return'';
-  const stOf=id=>{const q=pageById.get(id);return q?(q.status||TAG_STATUS[q.tag]||'Em aberto'):'ie';};
   return `<section class="start"><h3 class="sec">${T('Comece aqui')}</h3><p class="body">${esc(s.what)}</p><p class="body before">${esc(s.before)}</p>
-  <h4 class="sub-sec">${T('As linhas do mod')}</h4><ol class="steps">${s.steps.map(([t,d,to])=>{const q=pageById.get(to);return `<li><a href="#/${to}"><b>${esc(t)}${q?tagChip(q.tag):''}</b><span>${esc(d)}</span></a></li>`;}).join('')}</ol>
-  <h4 class="sub-sec">${T('O caminho completo')}</h4><div class="path">${s.path.map(([t,to])=>{const st=stOf(to);const cls=st==='ie'?'st-ie':'st-'+slug(st);
-    return to?`<a class="stage ${cls}" href="#/${to}" title="${esc(st==='ie'?'':T(st))}">${esc(t)}</a>`:`<span class="stage ${cls}">${esc(t)}</span>`;}).join('<span class="arrow">→</span>')}</div></section>`;}
+  <h4 class="sub-sec">${T('As linhas do mod')}</h4><ol class="steps">${s.steps.map(([t,d,to])=>{return `<li><a href="#/${to}"><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`;}).join('')}</ol></section>`;}
 function machine(p){const n=nodeOf(p.machine);
   return `${crumb(p)}<aside class="infobox"><div class="ib-model">${n.model?`<canvas width="520" height="360" aria-label="${T('Modelo 3D. Arraste para girar.')}"></canvas><span class="ib-zoom"><button class="zin" title="${T('Aproximar (roda do mouse)')}">+</button><button class="zout" title="${T('Afastar')}">−</button></span><button class="turn">${T('Girar 90°')}</button>`:n.concept?`<img src="${encodeURI(src(n.concept))}" alt="${T('Conceito')}" ${gone}>`:'<span class="q">⚙</span>'}</div>
     <table><tr><th colspan="2">${esc(p.title)}</th></tr><tr><td>${T('Situação')}</td><td>${statusChip(n.status)}</td></tr>${(p.facts||[]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table></aside>
