@@ -394,3 +394,8 @@ html.premium .ref-hero h3{font-size:32px;color:#f8d98c;text-shadow:0 0 1px #000,
 html.premium .ref-hero small{color:#d9b37a}
 html.premium .ref-hero p{color:#efe6d4;text-shadow:0 1px 2px #000}
 /* ==== END THEME ==== */
+
+/* the mod banner on the home page: 104x46 grid drawn at 5x */
+.home-banner{margin:8px 0 18px;padding:0;border:0;background:none}
+.home-banner::before,.home-banner::after{content:none!important}
+.home-banner img{display:block;max-width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 6px 14px #000a)}

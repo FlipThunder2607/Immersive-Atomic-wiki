@@ -132,7 +132,7 @@ const children=p=>{const kids=pages.filter(q=>q.parent===p.id);return kids.lengt
 const statusKey=()=>STATUS.map(st=>`<div class="sk"><span class="dot st-${slug(st)}"></span><span><b>${esc(T(st))}</b><small>${esc(T(MEANING[st]))}</small></span></div>`).join('');
 // ---------- pages ----------
 function home(){const h=LANG==='en'&&EN.home?{...W.home,...EN.home}:W.home,meta=G.meta||{};
-  return `<div class="crumb">${T('Início')}</div><div class="home-head"><img class="home-logo" src="recursos/logo.png" alt="Immersive Atomic"><h2 class="title">Immersive Atomic</h2></div><p class="lead">${esc(h.lead)}</p>
+  return `<div class="crumb">${T('Início')}</div><h2 class="home-banner"><img src="recursos/banner.png" alt="Immersive Atomic" width="520" height="230"></h2><p class="lead">${esc(h.lead)}</p>
   ${startHere(h.start)}
   <h3 class="sec">${T('O que o mod traz')}</h3><div class="feat">${h.features.map(([t,d])=>`<div><h4>${esc(t)}</h4>${esc(d)}</div>`).join('')}</div>
   <h3 class="sec">${T('Tópicos')}</h3><div class="kids">${pages.filter(p=>!p.parent&&!p.home).sort((a,b)=>lineOf(a)-lineOf(b)).map(p=>`<a href="#/${p.id}">${esc(p.title)}${tagChip(p.tag)}</a>`).join('')}</div>
