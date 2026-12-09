@@ -14,7 +14,7 @@ const MEANING={'No jogo':'Funciona no jogo','A refazer':'Funciona no jogo, mas v
 const store={get(){try{return localStorage.getItem('in-wiki-lang')}catch(e){return null}},set(v){try{localStorage.setItem('in-wiki-lang',v)}catch(e){}}};
 const themeStore={get(){try{return localStorage.getItem('in-wiki-theme')}catch(e){return null}},set(v){try{localStorage.setItem('in-wiki-theme',v)}catch(e){}}};
 let THEME=themeStore.get()||'premium';document.documentElement.classList.toggle('premium',THEME==='premium');   // the premium theme (wiki_tema_IA.py) or the plain grey one
-let LANG=store.get()||((navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en');
+let LANG=store.get()||'en';
 // Interface strings are looked up by their Portuguese text; anything without a translation stays in Portuguese
 const T=s=>LANG==='en'&&EN.ui&&EN.ui[s]!=null?EN.ui[s]:s;
 
