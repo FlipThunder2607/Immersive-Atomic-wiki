@@ -34,6 +34,7 @@ let G,byId,pages,pageById,machinePage;
 function build(){
   G={...IN_GRAPH,nodes:IN_GRAPH.nodes.map(n=>tr(cleanNode(n),(EN.nodes||{})[n.id]))};byId=new Map(G.nodes.map(n=>[n.id,n]));
   pages=W.pages.map(p=>{const en=LANG==='en'?(EN.pages||{})[p.id]||{}:{},q={...p,...en};
+    if(q.facts&&p.facts){const card=p.facts.map(([k])=>CARD_FACTS.has(k));q.dataFacts=q.facts.filter((f,i)=>!card[i]);q.facts=q.facts.filter((f,i)=>card[i]);}
     if(p.graph&&p.graph.plan){const pe=(EN.plan||{})[p.id]||{};q.graph={...p.graph,plan:{...p.graph.plan,nodes:p.graph.plan.nodes.map(n=>tr(n,pe[n.id]))}};}
     if(p.hazardTable&&LANG==='en'&&EN.hzTable)q.hazardTable=p.hazardTable.map((r,i)=>EN.hzTable[i]?[EN.hzTable[i][0],...r.slice(1,6),EN.hzTable[i][1]]:r);
     return q;});
@@ -142,11 +143,14 @@ function home(){const h=LANG==='en'&&EN.home?{...W.home,...EN.home}:W.home,meta=
 function startHere(s){if(!s)return'';
   return `<section class="start"><h3 class="sec">${T('Comece aqui')}</h3><p class="body">${esc(s.what)}</p><p class="body before">${esc(s.before)}</p>
   <h4 class="sub-sec">${T('As linhas do mod')}</h4><ol class="steps">${s.steps.map(([t,d,to])=>{return `<li><a href="#/${to}"><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`;}).join('')}</ol></section>`;}
+// The machine card (infobox) shows only what the machine is (size, forming, version, its fixed parts); recipes, cycles,
+// energy, inputs and outputs go to the page body under 'Process data'. Keyed by the Portuguese labels of paginas.js.
+const CARD_FACTS=new Set(['Estrutura','Tamanho','Base','Formar','Desde','Encaixe','Cabeça','Módulo','Tanques','Tanque','Panos','Decantadores','Cuba','Placas','Silo','Eletrodos','Lavador de gases','Fita']);
 function machine(p){const n=nodeOf(p.machine);
   return `${crumb(p)}<aside class="infobox"><div class="ib-model">${n.model?`<canvas width="520" height="360" aria-label="${T('Modelo 3D. Arraste para girar.')}"></canvas><span class="ib-zoom"><button class="zin" title="${T('Aproximar (roda do mouse)')}">+</button><button class="zout" title="${T('Afastar')}">−</button></span><button class="turn">${T('Girar 90°')}</button>`:n.concept?`<img src="${encodeURI(src(n.concept))}" alt="${T('Conceito')}" ${gone}>`:'<span class="q">⚙</span>'}</div>
     <table><tr><th colspan="2">${esc(p.title)}</th></tr><tr><td>${T('Situação')}</td><td>${statusChip(n.status)}</td></tr>${(p.facts||[]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table></aside>
   <h2 class="title">${esc(p.title)}${tagChip(p.tag)}</h2><p class="lead">${esc(p.lead)}</p>
-  <h3 class="sec">${T('Receita / lote')}</h3><p class="body">${esc(n.recipe)}</p><h3 class="sec">${T('Como funciona')}</h3><p class="body">${esc(n.info)}</p>${text(p.text)}
+  <h3 class="sec">${T('Receita / lote')}</h3><p class="body">${esc(n.recipe)}</p><h3 class="sec">${T('Como funciona')}</h3><p class="body">${esc(n.info)}</p>${p.dataFacts&&p.dataFacts.length?`<h3 class="sec">${T('Dados do processo')}</h3><p class="body">${p.dataFacts.map(([k,v])=>`<b>${esc(k)}:</b> ${esc(v)}`).join('<br>')}</p>`:''}${text(p.text)}
   <div class="clear"></div><h3 class="sec">${T('Entradas e saídas')}</h3><section id="in-progress" data-manual></section>`;}
 function topic(p){return `${crumb(p)}<h2 class="title">${esc(p.title)}${tagChip(p.tag)}</h2><p class="lead">${esc(p.lead)}</p><section id="in-progress" data-manual></section>${text(p.text)}${refs(p.refs)}`;}
 function catalog(p){return `${crumb(p)}<h2 class="title">${esc(p.title)}</h2><p class="lead">${T('Tudo o que existe ou está previsto, do mesmo banco de dados dos mapas. Valores provisórios até o balanceamento.')}</p>
