@@ -216,10 +216,10 @@ const pageStatus=p=>p.status?p.status:bestOf(p)||(p.machine?nodeOf(p.machine).st
 const dot=p=>{const st=pageStatus(p);return st?`<span class="dot st-${slug(st)}" title="${esc(T(st))}"></span>`:'';};
 const label=p=>esc(p.short||p.title);
 function menu(cur){const nav=document.querySelector('nav.side'),root=q=>q.parent?root(pageById.get(q.parent)):q;if(cur&&cur.id!==menu.last){opened.add(root(cur).id);menu.last=cur.id;}
-  const kid=k=>`<a class="k${k===cur?' on':''}" href="#/${k.id}" title="${esc(k.title)}"><span class="ico">${k.machine||k.icon==='machine'?'⚙':'◇'}</span><span class="k-txt">${label(k)}</span>${dot(k)}</a>`;
+  const kid=(k,sub)=>`<a class="k${sub?' k2':''}${k===cur?' on':''}" href="#/${k.id}" title="${esc(k.title)}"><span class="ico">${k.machine||k.icon==='machine'?'⚙':'◇'}</span><span class="k-txt">${label(k)}</span>${dot(k)}</a>`+(sub?'':pages.filter(q=>q.parent===k.id).map(q=>kid(q,true)).join(''));   // a page's own sub-pages, indented under it
   const topic=t=>{const kids=pages.filter(q=>q.parent===t.id),open=opened.has(t.id),secs=[...new Set(kids.map(k=>k.section||''))];
     return `<div class="topic${open?' open':''}${t===cur?' on':''}"><div class="t-row np" data-topic="${t.id}"><a class="t-link" href="#/${t.id}">${dot(t)}<span class="t-txt"><b>${label(t)}</b>${t.desc?`<small>${esc(t.desc)}</small>`:''}</span></a>${kids.length?`<button class="tog" type="button" data-id="${t.id}" aria-expanded="${open}" aria-label="${T(open?'Fechar':'Abrir')} ${esc(t.title)}">${open?'▾':'▸'}</button>`:''}</div>
-      ${kids.length&&open?`<div class="t-kids">${secs.map(sec=>`${sec?`<div class="sub">${esc(T(sec))}</div>`:''}${kids.filter(k=>(k.section||'')===sec).map(kid).join('')}`).join('')}</div>`:''}</div>`;};
+      ${kids.length&&open?`<div class="t-kids">${secs.map(sec=>`${sec?`<div class="sub">${esc(T(sec))}</div>`:''}${kids.filter(k=>(k.section||'')===sec).map(k=>kid(k)).join('')}`).join('')}</div>`:''}</div>`;};
   const groups=[...new Set(pages.filter(q=>q.group).map(q=>q.group))];
   nav.innerHTML=`<a class="brand" href="#/inicio"><img class="logo" src="recursos/logo.png" alt=""><h1>Immersive Atomic</h1></a><div class="ver">${T('Addon do Immersive Engineering')} · ${esc(G.meta.version)}</div>
     <div class="prefs"><div class="pref"><span>${T('Idioma')}</span><div class="p-lang"></div></div><div class="pref"><span>${T('Tema')}</span><div class="p-theme-sw"></div></div></div>${prefsHint()}
