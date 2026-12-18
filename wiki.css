@@ -136,7 +136,7 @@ main #in-progress{margin:12px 0 8px}
 #in-progress .in-bar{border-color:var(--line);background:var(--well)}
 #in-progress .in-bottom{background:#36373a}
 #in-progress .in-empty{background:#2a2b2e}
-#in-progress .in-node[class*=" st-"] .in-frame:after{border-color:var(--line)}
+#in-progress .in-node[class*=" st-"] .in-frame:after,#in-progress .in-step{border-color:var(--line)}
 #in-detail{background:#1f2023f5;border-color:var(--edge);box-shadow:0 0 0 2px #0b0b0c,5px 7px 0 #0006;color:var(--ink)}
 #in-detail p{color:#dcdad3}#in-detail h4{color:var(--sec)}#in-detail .in-hint{color:var(--dim)}
 #in-detail button{background:#4a4c50;border-color:var(--hi);color:var(--ink)}

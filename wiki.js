@@ -26,7 +26,8 @@ function clean(t){return String(t??'').replace(/\s*Modelo do usuário\./g,'').re
   .replace(/(?:(à|na|da|das|pela|Na|Da) )?máquinas? (\d(?:\.5)?)(?: e (\d(?:\.5)?))?/g,(m,p='',a,b)=>{const pr=PREP[p.toLowerCase()]||PREP[''],one=n=>{const [g,name]=MACHINES[n]||['a','máquina '+n];return pr[g]+' '+name;};
     return cap(one(a),p&&p[0]!==p[0].toLowerCase())+(b?' e '+one(b):'');});}
 // A node in the current language: English from en.js ([name, recipe, info]), else the Portuguese texts
-const tr=(n,en)=>LANG==='en'?{...n,name:en&&en[0]||T(n.name),recipe:en&&en[1]!=null?en[1]:T(n.recipe),info:en&&en[2]!=null?en[2]:T(n.info)}:n;
+const tr=(n,en)=>{if(LANG!=='en')return n;const m=n.en||[],f=i=>en&&en[i]!=null&&en[i]!==''?en[i]:m[i];
+  return {...n,name:f(0)||T(n.name),recipe:f(1)!=null?f(1):T(n.recipe),info:f(2)!=null?f(2):T(n.info)};};
 const cleanNode=n=>({...n,name:clean(n.name),recipe:clean(n.recipe),info:clean(n.info)});
 
 // Data of the current language, rebuilt when it changes
@@ -107,17 +108,18 @@ function bar(own,cls='bar'){const done=own.filter(n=>n.status==='No jogo').lengt
 const pct=own=>own.length?Math.round(100*own.filter(n=>n.status==='No jogo'||n.status==='A refazer').length/own.length):0;
 // Every topic's own steps: the nodes of its graphs (the purification's from the map, the others from their plans).
 // IE and vanilla are left out, and so are the contamination leaves, which only point at materials counted elsewhere.
-// A step that shows up in two topics (the yellowcake, the reactor...) counts once, in the first.
-function topicSteps(){const seen=new Set(),out=[];
+// Each topic counts its own steps, the same way its chart's bar does (mapa.js); in the whole mod's count a step that
+// shows up in two topics (the yellowcake, the reactor...) counts once.
+function topicSteps(){const out=[];
   // the purification's chart is the map without the start of line 2 (line:2), which the enrichment's plan counts
   pages.filter(p=>!p.parent&&!p.home&&p.graph&&!p.noProgress).forEach(p=>{const g=p.graph.all?{nodes:G.nodes.filter(n=>n.line!==2)}:p.graph.plan;if(!g)return;
-    const own=g.nodes.filter(n=>STATUS.includes(n.status)&&!n.alias&&!/_\d+$/.test(n.id)).filter(n=>{const k=n.name.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
+    const seen=new Set(),own=g.nodes.filter(n=>STATUS.includes(n.status)&&!n.alias&&!/_\d+$/.test(n.id)).filter(n=>{const k=n.ent||n.name.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
     if(own.length)out.push([p,own]);});
   return out.sort((a,b)=>lineOf(a[0])-lineOf(b[0]));}
 const LINE={suprimentos:0,purificacao:1,enriquecimento:2,combustivel:3,reator:4,energia:5,automacao:6,rejeitos:7,seguranca:8};
 const lineOf=p=>p.id in LINE?LINE[p.id]:99;
-function progress(){const topics=topicSteps(),all=topics.flatMap(([,own])=>own);
-  return `${bar(all)}<div class="legend">${STATUS.map(s=>{const k=all.filter(n=>n.status===s).length;return k?`<span class="st-${slug(s)}"><i></i>${esc(T(s))}: ${k}</span>`:''}).join('')}<b>${pct(all)}% ${T('do mod no jogo')}</b></div>
+function progress(){const topics=topicSteps(),seen=new Set(),all=topics.flatMap(([,own])=>own).filter(n=>{const k=n.ent||n.name.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
+  return `${bar(all)}<div class="legend">${STATUS.map(s=>{const k=all.filter(n=>n.status===s).length;return k?`<span class="st-${slug(s)}"><i></i>${esc(T(s))}: ${k}</span>`:''}).join('')}<b>${pct(all)}% ${T('do mod funciona no jogo')}</b></div>
   <h4 class="sub-sec">${T('Progresso por tópico')}</h4><div class="per-topic">${topics.map(([p,own])=>`<a href="#/${p.id}"><span class="pt-name">${esc(p.short||p.title)}</span>${bar(own,'bar mini')}<span class="pt-pct">${pct(own)}%</span></a>`).join('')}</div>`;}
 const crumb=p=>{const path=[];for(let q=p;q;q=q.parent&&pageById.get(q.parent))path.unshift(q);return `<div class="crumb"><a href="#/inicio">${T('Início')}</a>${path.filter(q=>!q.home).map((q,i,a)=>' › '+(i<a.length-1?`<a href="#/${q.id}">${esc(q.title)}</a>`:esc(q.title))).join('')}</div>`;};
 const text=list=>(list||[]).map(([h,t])=>`<h3 class="sec">${esc(h)}</h3><p class="body">${esc(t)}</p>`).join('');
