@@ -16,14 +16,13 @@ function loadModel(id){if(!textures.has(id)){const m=IN_MODELS[id];textures.set(
 // ones not ready yet waits in a queue and is done in slices of a few milliseconds per frame, so a page shows at once,
 // the menu and the links answer at once, and the models come in after it.
 const shots=new Map(),queue=[];let pumping=false;
-const shotKey=(id,W,H,yaw)=>'inm3|'+id+'|'+(IN_MODELS[id].quads.length)+'|'+IN_MODELS[id].quads[0].p.join(';')+IN_MODELS[id].quads.map(q=>q.uv[0]).join().length+(IN_MODELS[id].source||'')+'|'+W+'x'+H+'|'+yaw.toFixed(3);
+const shotKey=(id,W,H,yaw)=>'inm4|'+id+'|'+(IN_MODELS[id].quads.length)+'|'+IN_MODELS[id].quads[0].p.join(';')+IN_MODELS[id].quads.map(q=>q.uv[0]).join().length+(IN_MODELS[id].source||'')+'|'+W+'x'+H+'|'+yaw.toFixed(3);
 function paint(canvas,pic){const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(pic,0,0);canvas.dataset.rendered='true';}
 function pump(){if(pumping||!queue.length)return;pumping=true;requestAnimationFrame(()=>{pumping=false;const job=queue[0];let done=true;try{done=job();}catch(e){done=true;}if(done)queue.shift();pump();});}
 // drawModel returns step(ms): draws the next faces for about that long and answers whether the picture is finished
 function drawModel(target,model,images,yaw,id,view){const ctx=target.getContext('2d'),W=target.width,H=target.height;ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;
 // Our machines come from Blockbench with the front on -Z: turned half round so they face the viewer, like IE's.
-// The Metal Extractor was modelled facing the other way (front on +Z), so it already does.
-if((model.source||'').endsWith('.bbmodel')&&id!=='m35')yaw+=Math.PI;
+if((model.source||'').endsWith('.bbmodel'))yaw+=Math.PI;
 const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(.48),sp=Math.sin(.48);
 const proj=p=>{const x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy;return [x,-p[1]*cp+z*sp,p[1]*sp+z*cp];};
 let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
