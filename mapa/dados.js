@@ -4,7 +4,7 @@
    code yet), 'Previsto' (planned, details open), 'Em aberto' (undecided); 'IE' and 'Vanilla' are outside the mod.
    Quantities are game design values, not real chemical procedures. */
 window.IN_GRAPH={width:2820,height:2000,nodes:[],edges:[],
-  meta:{version:'0.2.1',next:'0.2.2',updated:'20/12/2026'}};
+  meta:{version:'0.2.1',next:'0.2.2',updated:'21/12/2026'}};
 (()=>{const g=IN_GRAPH;
 const n=(id,name,x,y,kind,img,recipe,info,status='Previsto',extra={})=>g.nodes.push({id,name,x,y,kind,img,recipe,info,status,...extra});
 // u: a module of entidades.js placed on the map, with what is particular to this use
@@ -20,13 +20,13 @@ const concept={concept:'../linha-geral/yellowcake-machines-concept-v1.png',conce
 
 // ---------- Line 1 ----------
 u('u','po-de-uranio-ie',95,480);
-u('m1','processamento-quimico',300,480,{recipe:'Lote: 8 pós de urânio + 4 reagentes + 8.000 mB de água → 8.000 mB de polpa. Com licor reciclado (efluente químico ou pobre) no lugar de até 4.000 mB da água, o lote gasta 1 reagente a menos (3 com a metade reciclada).',info:'Reator por lotes: os sólidos entram e a bomba enche (4 s; o reciclado entra primeiro), o agitador reage (32 s), a polpa escoa (8 s). Tanques de água, de licor reciclado e de polpa de 16.000 mB; a água e o efluente têm cada um a sua porta. Máquinas lado a lado se juntam e dividem os dois.'});
+u('m1','processamento-quimico',300,480,{recipe:'Lote: 8 pós de urânio + 4 reagentes + 8.000 mB de água → 8.000 mB de polpa. Com licor reciclado (efluente químico ou pobre) no lugar de até 4.000 mB da água, o lote gasta 1 reagente a menos com o efluente químico ou 2 com o pobre.',info:'Reator por lotes: os sólidos entram e a bomba enche (4 s; o reciclado entra primeiro), o agitador reage (32 s), a polpa escoa (8 s). Tanques de água, de licor reciclado e de polpa de 16.000 mB; a água e o efluente têm cada um a sua porta. Máquinas lado a lado se juntam e dividem os dois.'});
 u('polpa','polpa-de-uranio',510,480);
-u('m2','filtro-prensa',715,480,{recipe:'Lote: 8.000 mB de polpa → 6.000 mB de solução bruta + 2 rejeitos minerais úmidos. Também filtra lama neutralizada: 8.000 mB → 6.000 mB de água comum + 2 tortas de neutralização.',info:'32 panos nas placas + 32 reservas (64 usos cada). Fechar (água ou óleo hidráulico) → pressurizar e filtrar → abrir. A cada 4 lotes lava os panos com 1.000 mB de solução de lavagem → 1.000 mB de efluente + 1 rejeito. 10.880 IF/lote com água, 8.720 com óleo.'});
+u('m2','filtro-prensa',715,480,{recipe:'Lote: 8.000 mB de polpa → 6.000 mB de solução bruta + 2 rejeitos minerais úmidos. Também filtra lama neutralizada: 8.000 mB → 6.000 mB de água comum + 2 tortas de neutralização.',info:'32 panos nas placas + 32 reservas (64 usos cada). Fechar (água ou óleo hidráulico) → pressurizar e filtrar → abrir. A cada 4 lotes lava os panos com 1.000 mB de solução de lavagem → 1.000 mB de efluente + 1 rejeito. 19.040 IF/lote com água, 8.720 com óleo.'});
 u('bruta','solucao-bruta',925,480);
-u('m3','separacao-quimica',1130,480,{recipe:'Solução bruta + solução de lavagem (+ reposição de solvente) → solução purificada + efluente químico.',info:'Dois misturadores-decantadores. Extração: 10.000 mB de bruta + 6.000 de solvente. Lavagem: 6.000 de solvente carregado + 5.000 de lavagem. Decantação de 1 min por lote. Reservatório pulmão de 18.000 mB: a porta só completa até 6.000; perda de 150 mB de solvente por lote (zircônio 200).'});
+u('m3','separacao-quimica',1130,480,{recipe:'Solução bruta + solução de lavagem (+ reposição de solvente) → solução purificada + efluente químico.',info:'Dois misturadores-decantadores. Extração: 6.000 mB de bruta + 3.600 de solvente. Lavagem: 3.600 de solvente carregado + 2.000 de lavagem. Decantação de 30 s por lote. Reservatório pulmão de 8.000 mB: a porta só completa até 3.600; perda de 150 mB de solvente por lote (zircônio 200).'});
 u('pura','solucao-purificada',1340,480);
-u('m4','precipitacao',1545,480,{recipe:'Lote: 8.000 mB de solução purificada + 4 agentes precipitantes → 12 concentrados úmidos + 6.000 mB de licor de precipitação (2 min, 64.000 IF).',info:'Tanque agitado: a solução enche o tanque → o agente é dosado e o agitador mistura (80 s, 32 IF/t) → a lama desce do fundo cônico para a rosca inclinada, que sobe o sólido até a calha e deixa o líquido escorrer de volta como licor de precipitação (40 s, 16 IF/t). Hélice e líquido animados. Modelo: o redesenho novo (no jogo ainda roda o modelo antigo).'});
+u('m4','precipitacao',1545,480,{recipe:'Lote: 8.000 mB de solução purificada + 4 agentes precipitantes → 8 concentrados úmidos + 6.000 mB de licor de precipitação (2 min, 64.000 IF).',info:'Tanque agitado: a solução enche o tanque → o agente é dosado e o agitador mistura (80 s, 32 IF/t) → a bomba leva a polpa ao filtro de tambor, que segura o sólido enquanto o líquido sai como licor de precipitação (40 s, 16 IF/t). Hélice, tambor e líquido animados.'});
 u('umido','concentrado-umido',1755,480);
 u('m5','secador-industrial',1960,480);
 u('yellow','yellowcake',2170,480,{recipe:'Sai do secador industrial: 8 por lote.',info:'Fim da linha 1: concentrado de urânio, não combustível enriquecido.'});
@@ -45,7 +45,7 @@ u('mixer','misturador-ie',1240,80,{recipe:'Solvente: 1.000 mB de biodiesel + 1 p
 u('water2','agua',1450,80,{recipe:'Encanamento ou recipiente.',info:'A água da solução de lavagem, no Misturador do IE.',alias:'water'});
 u('solvent','solvente-de-extracao',1350,280);
 u('wash','solucao-de-lavagem',1130,280);
-u('hydOil','oleo-hidraulico',510,280,{recipe:'Refinaria do IE: óleo de rícino + fosfato de tricresila (receita ainda não feita).',info:'Fluido hidráulico do filtro-prensa: 5 mB por fechamento, fecha em 1,5 s e gasta metade da energia dos atuadores. A água também serve: 50 mB, 3 s.'});
+u('hydOil','oleo-hidraulico',510,280,{recipe:'Refinaria do IE: óleo de rícino + fosfato de tricresila (receita ainda não feita).',info:'Fluido hidráulico do filtro-prensa: 5 mB por fechamento, fecha em 1,5 s. A água serve para começar, mas mal: 100 mB, 6 s e o triplo da energia dos atuadores.'});
 u('agent','agente-precipitante',1545,260,{ingredients:[['x16/cal.png','2'],['nitrato','2']],yield:'4 agentes'});
 u('coke','forno-de-coque-ie',1130,935);
 u('lime','cal',925,935,{recipe:'Forno de Coque do IE: 1 diorito → 1 cal (900 t); 1 calcário → 2, se algum mod tiver calcário.',info:'Cáustica. Neutraliza o efluente e o rejeito; entra no agente precipitante.'});
@@ -61,7 +61,7 @@ u('resOut','areia-e-pepitas',300,715);
 u('liquor','licor-de-precipitacao',1760,280);
 e('m4','liquor','waste','',[[1620,415],[1620,280],[1708,280]]);e('liquor','mixer','recycle','licor',[[1760,215],[1760,175],[1300,175],[1300,145]]);
 u('eff','efluente-quimico',1340,715);
-u('extract','extratora-de-metais',1545,935,{recipe:'Lote: 12.000 mB de efluente → 12.000 mB de efluente pobre + 6 depósitos metálicos mistos (7 com placas de chumbo-prata, 8 com electrum).',info:'Cuba eletrolítica com 6 placas: encher → preparar (5 s) → recuperar (1 min, 256 IF/t com aço) → drenar (1.000 mB/s) enquanto as placas sobem e o raspador as limpa na bandeja; as placas só descem com a cuba cheia de novo. Fios HV animados. Modelo: o redesenho novo (no jogo ainda roda o modelo antigo).'});
+u('extract','extratora-de-metais',1545,935,{recipe:'Lote: 12.000 mB de efluente → 12.000 mB de efluente pobre + 6 depósitos metálicos mistos (7 com placas de chumbo-prata, 8 com electrum).',info:'Cuba eletrolítica com 6 placas: encher → preparar (5 s) → recuperar (1 min, 512 IF/t com aço) → drenar (1.000 mB/s) enquanto as placas sobem e o raspador as limpa na bandeja; as placas só descem com a cuba cheia de novo. O transformador gasta 20 a 26 mB de óleo isolante por lote e sem ele a máquina para.'});
 u('deposit','deposito-metalico-misto',1760,935);
 u('recovery','triturador-ie',1960,935,{recipe:'1 depósito → escória + 20% ferro, 12% alumínio, 8% cobre, 6% chumbo, 4% níquel, 2% urânio, 30% argila (4.800 IF).',info:'Os metais que estavam dissolvidos no efluente voltam como pepitas.',step:'No jogo'});
 u('nuggets','metais-recuperados',2170,935);
@@ -97,17 +97,18 @@ u('hfk','forno-de-acido-fluoridrico',715,1520,{recipe:'Ciclo (provisório, 10 s,
 u('hf','acido-fluoridrico',925,1520,{recipe:'Sai do Forno de Ácido Fluorídrico: 500 mB por ciclo.',info:'Corrosivo e tóxico. Entra na Unidade de Conversão.',line:2});
 u('gyp','gesso',925,1720,{recipe:'Subproduto do Forno de Ácido Fluorídrico: 1 por ciclo.',info:'Três usos: no Forno a Arco do IE com pó de coque volta a cal e enxofre (2 gessos → 2 cais + 1 enxofre); no Misturador do IE substitui a argila no concreto e rende 750 mB; 4 fazem o Bloco de Gesso, que vira ladrilho, tijolos, laje e escada como o aglomerado.',line:2});
 u('h2','hidrogenio',1340,1720,{recipe:'Sai do Eletrolisador: água ou vapor → hidrogênio + oxigênio.',info:'Vai reduzir o óxido de urânio dentro da conversão (ainda não usado). Inflamável.',line:2});
-u('elz','eletrolisador',1550,1720,{recipe:'Ciclo (provisório, 5 s): 250 mB de água → 500 mB de hidrogênio + 250 mB de oxigênio; 16.000 IF com água, 11.000 IF com vapor.',info:'O retificador alimenta duas pilhas de células alcalinas; os gases sobem com o eletrólito até os separadores de oxigênio e hidrogênio e o tanque de eletrólito mantém as células cheias. Com o tanque de hidrogênio cheio a máquina para; com o de oxigênio cheio, a válvula de alívio solta o gás. As células brilham, borbulham e zumbem enquanto roda. Estrutura 5×9×5 (147 blocos). Modelo do usuário.',line:2});
+u('elz','eletrolisador',1550,1720,{recipe:'Ciclo (12,5 s): 500 mB de água → 1.000 mB de hidrogênio + 500 mB de oxigênio + 5 mB de água pesada, 1.024 IF/t. Com vapor são 768 IF/t, mas sem água pesada.',info:'O transformador, em óleo isolante, alimenta duas baterias de células; os gases se formam nelas e sobem para os tanques. Gasta cerca de 11 mB de óleo por ciclo e sem ele para. Hidrogênio cheio para a máquina; o oxigênio que sobra é solto e a água pesada que sobra se perde. As células brilham em azul enquanto roda. Estrutura 5×9×5 (176 blocos).',line:2});
 u('waterE','agua-ou-vapor',1550,1900,{line:2});
+u('heavyW','agua-pesada-2',1760,1900,{info:'Só com água, não com vapor. O que sobra com o tanque cheio se perde. Uso previsto: um reator a água pesada.',line:2});
 u('o2','oxigenio',1760,1720,{info:'Com o tanque cheio a válvula de alívio do Eletrolisador solta o excesso. Uso previsto: bônus opcional na queima da Unidade de Ácido Sulfúrico (ainda não). Oxidante.',line:2});
-u('drumA','tambor-de-concentrado',1130,1720,{recipe:'Da linha 1, cheio de yellowcake.',info:'A linha 2 só aceita yellowcake em tambores.',line:2,alias:'drum'});
+u('drumA','tambor-de-concentrado',1130,1720,{recipe:'Da linha 1, cheio de yellowcake.',info:'Guarda e transporta o yellowcake; a Unidade de Conversão recebe o yellowcake solto.',line:2,alias:'drum'});
 u('conv','unidade-de-conversao',1130,1520,{line:2});
 u('uf6n','hexafluoreto-natural',1340,1520,{recipe:'Saída da conversão → Unidade de Enriquecimento.',info:'UF₆ com a proporção natural de urânio-235. Lilás claro ao branco, com cristais hexagonais.',line:2});
-u('enr','unidade-de-enriquecimento',1550,1520,{line:2});
+u('enrB','unidade-de-enriquecimento',1550,1520,{line:2});
 u('deconv','unidade-de-desconversao',1970,1720,{recipe:'400 mB de hexafluoreto empobrecido + 400 mB de vapor → 1 óxido de urânio empobrecido + 250 mB de ácido fluorídrico (10 s, 96 IF/t).',info:'O vapor quebra o hexafluoreto no reator de hidrólise; o pó passa pelo forno rotativo, aquecido pelo forno elétrico, e sai como óxido estável, e o ácido fluorídrico volta para a Unidade de Conversão.',line:2});
 u('uf6d','hexafluoreto-empobrecido',1760,1520,{info:'Pouco urânio-235; vai para a Desconversão.',line:2});
 g.nodes.filter(x=>['sacid','steam','hf'].includes(x.id)).forEach(x=>x.line=2);
 e('sulfurA','acidUnit','supply');e('waterA','acidUnit','supply');e('acidUnit','sacid');e('acidUnit','steam','waste','',[[300,1585],[300,1640],[440,1640],[440,1720],[458,1720]]);
 e('sacid','hfk');e('fluorite','crushF','supply');e('crushF','fluoriteDust');e('fluoriteDust','hfk','supply');e('hfk','hf');e('hfk','gyp','waste','',[[715,1585],[715,1640],[860,1640],[860,1720],[873,1720]]);
-e('hf','conv');e('drumA','conv','supply');e('h2','conv','supply');e('elz','h2');e('waterE','elz','supply');e('elz','o2','waste');e('conv','uf6n');e('uf6n','enr');e('enr','uf6d','waste');e('uf6d','deconv','waste');
+e('hf','conv');e('drumA','conv','supply');e('h2','conv','supply');e('elz','h2');e('waterE','elz','supply');e('elz','o2','waste');e('elz','heavyW');e('conv','uf6n');e('uf6n','enrB');e('enrB','uf6d','waste');e('uf6d','deconv','waste');
 })();

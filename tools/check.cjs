@@ -42,7 +42,8 @@ for(const f of scripts)
 const G = ctx.IN_GRAPH, W = ctx.IN_WIKI, EN = ctx.IN_WIKI_EN || {}, MODELS = ctx.IN_MODELS || {};
 
 // Every graph: the map and each page's own plan
-const graphs = [['map', G]].concat(W.pages.filter(p => p.graph && p.graph.plan).map(p => [p.id, p.graph.plan]));
+const graphs = [['map', G]].concat(W.pages.filter(p => p.graph && p.graph.plan).map(p => [p.id, p.graph.plan]),
+	W.pages.filter(p => p.graph && p.graph.draw).map(p => [p.id + ' (drawn)', p.graph.draw]));
 const imgOf = n => [n.img, n.concept, ...(n.grid || []).filter(Boolean).map(s => s.includes('/') ? s : 'x16/' + s + '.png'),
 	...(n.ingredients || []).map(([s]) => s.includes('/') ? s : 'progressao/assets/' + s + '.png')].filter(Boolean);
 for(const [name, g] of graphs)
@@ -75,6 +76,14 @@ for(const p of W.pages)
 		const have = new Set(src && src.graph && src.graph.plan ? src.graph.plan.nodes.map(n => n.id) : []);
 		(p.graph.ids || []).filter(id => !have.has(id)).forEach(id => errors.push(`page ${p.id}: node ${id} is not in ${p.graph.from}`));
 	}
+	// the page's lists: each box or node of its plan, each recipe group of its sheet
+	const have = new Set(p.graph && p.graph.plan ? p.graph.plan.nodes.map(n => n.id) : []);
+	for(const l of p.lists || [])
+	{
+		[].concat(l.kids || [], ...(l.rows || [])).filter(id => !have.has(id)).forEach(id => errors.push(`page ${p.id}: list with ${id}, not in its plan`));
+		if(l.sheet && !((ctx.IN_SHEETS || {})[l.sheet[0]] || {recipes: []}).recipes[l.sheet[1]])
+			errors.push(`page ${p.id}: no recipe group ${l.sheet.join(' ')}`);
+	}
 	if(!(EN.pages || {})[p.id] && !p.home)
 		warnings.push(`page ${p.id}: no English text`);
 	for(const im of [].concat(p.images || [], p.image || []))
@@ -83,11 +92,30 @@ for(const p of W.pages)
 	if(p.graph && p.graph.plan)
 	{
 		const en = (EN.plan || {})[p.id] || {};
-		p.graph.plan.nodes.filter(n => !en[n.id] && !n.ent && !/_\d+$/.test(n.id)).forEach(n => warnings.push(`page ${p.id}: node ${n.id} has no English text`));
+		[...p.graph.plan.nodes, ...(p.graph.draw ? p.graph.draw.nodes : [])].filter(n => !en[n.id] && !n.ent && !/_\d+$/.test(n.id)).forEach(n => warnings.push(`page ${p.id}: node ${n.id} has no English text`));
 	}
 }
 Object.entries(ctx.IN_ENT || {}).filter(([, e]) => !(e.en || [])[0]).forEach(([id]) => warnings.push(`module ${id}: no English name`));
 G.nodes.filter(n => !(EN.nodes || {})[n.id] && !n.ent).forEach(n => warnings.push(`map: node ${n.id} has no English text`));
+
+// Machine sheets (fichas.js): every page and module exists, every text has both languages
+Object.entries(ctx.IN_SHEETS || {}).forEach(([page, sheet]) => {
+	if(!ctx.IN_WIKI.pages.some(p => p.id === page))
+		errors.push(`sheet ${page}: no such page`);
+	const ids = [...(sheet.ports || []).flatMap(p => p[1]), ...sheet.recipes.flatMap(([, ...rows]) => rows.flatMap(([a, b]) => [...a, ...b].map(t => t[0])))];
+	ids.filter(id => typeof id === 'string' && id !== 'energia' && !(ctx.IN_ENT || {})[id]).forEach(id => errors.push(`sheet ${page}: no module ${id}`));
+	(function walk(x) {
+		if(!x || typeof x !== 'object')
+			return;
+		if('pt' in x || 'en' in x)
+		{
+			if(!x.pt || !x.en)
+				errors.push(`sheet ${page}: a text without both languages: ${x.pt || x.en}`);
+			return;
+		}
+		Object.values(x).forEach(walk);
+	})(sheet);
+});
 
 // The mod's fluids: each one should be on some graph (by its texture)
 if(fs.existsSync(MOD))
@@ -108,7 +136,7 @@ if(at >= 0)
 	const out = {};
 	for(const [name, g] of graphs)
 	{
-		const enOf = name === 'map' ? EN.nodes || {} : (EN.plan || {})[name] || {};
+		const enOf = name === 'map' ? EN.nodes || {} : (EN.plan || {})[name.replace(' (drawn)', '')] || {};
 		// English as wiki.js tr() picks it: the node's own text, else its module's
 		const en = n => {const e = enOf[n.id], m = n.en || [], f = i => e && e[i] != null && e[i] !== '' ? e[i] : m[i] ?? null;
 			return {name: f(0) || null, recipe: f(1), info: f(2)};};
