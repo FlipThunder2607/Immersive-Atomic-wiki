@@ -4,7 +4,7 @@
    code yet), 'Previsto' (planned, details open), 'Em aberto' (undecided); 'IE' and 'Vanilla' are outside the mod.
    Quantities are game design values, not real chemical procedures. */
 window.IN_GRAPH={width:2820,height:2000,nodes:[],edges:[],
-  meta:{version:'0.2.1',next:'0.2.2',updated:'21/12/2026'}};
+  meta:{version:'0.2.1',next:'0.2.2',updated:'23/12/2026'}};
 (()=>{const g=IN_GRAPH;
 const n=(id,name,x,y,kind,img,recipe,info,status='Previsto',extra={})=>g.nodes.push({id,name,x,y,kind,img,recipe,info,status,...extra});
 // u: a module of entidades.js placed on the map, with what is particular to this use
@@ -26,7 +26,7 @@ u('m2','filtro-prensa',715,480,{recipe:'Lote: 8.000 mB de polpa → 6.000 mB de 
 u('bruta','solucao-bruta',925,480);
 u('m3','separacao-quimica',1130,480,{recipe:'Solução bruta + solução de lavagem (+ reposição de solvente) → solução purificada + efluente químico.',info:'Dois misturadores-decantadores. Extração: 6.000 mB de bruta + 3.600 de solvente. Lavagem: 3.600 de solvente carregado + 2.000 de lavagem. Decantação de 30 s por lote. Reservatório pulmão de 8.000 mB: a porta só completa até 3.600; perda de 150 mB de solvente por lote (zircônio 200).'});
 u('pura','solucao-purificada',1340,480);
-u('m4','precipitacao',1545,480,{recipe:'Lote: 8.000 mB de solução purificada + 4 agentes precipitantes → 8 concentrados úmidos + 6.000 mB de licor de precipitação (2 min, 64.000 IF).',info:'Tanque agitado: a solução enche o tanque → o agente é dosado e o agitador mistura (80 s, 32 IF/t) → a bomba leva a polpa ao filtro de tambor, que segura o sólido enquanto o líquido sai como licor de precipitação (40 s, 16 IF/t). Hélice, tambor e líquido animados.'});
+u('m4','precipitacao',1545,480,{recipe:'Lote: 8.000 mB de solução purificada + 4 agentes precipitantes → 8 concentrados úmidos + 6.000 mB de licor de precipitação (2 min, 64.000 IF).',info:'Tanque agitado: a solução enche o tanque → o agente é dosado e o agitador mistura (80 s, 32 IF/t) → a bomba leva a polpa ao filtro de tambor, que segura o sólido enquanto o líquido sai como licor de precipitação (40 s, 16 IF/t). Leito de cristais: lotes seguidos do mesmo material precipitam até 25% mais rápido, e o leito cheio poupa um agente. Hélice, tambor e líquido animados.'});
 u('umido','concentrado-umido',1755,480);
 u('m5','secador-industrial',1960,480);
 u('yellow','yellowcake',2170,480,{recipe:'Sai do secador industrial: 8 por lote.',info:'Fim da linha 1: concentrado de urânio, não combustível enriquecido.'});
@@ -92,23 +92,25 @@ u('sacid','acido-sulfurico',510,1520,{recipe:'Sai da Unidade de Ácido Sulfúric
 u('steam','vapor',510,1720,{recipe:'Subproduto da caldeira de recuperação: 250 mB por ciclo.',info:'Quente. Funciona nas máquinas a vapor de outros mods; com o tanque cheio a máquina solta o excesso pela válvula de alívio.',line:2});
 u('fluorite','fluorita',510,1900,{recipe:'Minério de fluorita do Overworld (camadas 10 a 60): quebrado dá 1 a 2 cristais. Também na Escavadeira do IE.',info:'Fluoreto de cálcio. Vale a fluorita de qualquer mod (oreFluorite, gemFluorite).',line:2});
 u('crushF','triturador-ie',715,1900,{recipe:'1 minério de fluorita → 3 pós de fluorita; 1 cristal → 1 pó.',info:'O Triturador do IE moe a fluorita para o forno.',step:'No jogo',line:2});
-u('fluoriteDust','po-de-fluorita',715,1720,{recipe:'Sai do Triturador do IE (3 por minério, 1 por cristal); também volta da neutralização do efluente fluoretado da conversão.',info:'Fluoreto de cálcio em pó: o que o Forno de Ácido Fluorídrico usa, 1 por ciclo. Vale o de qualquer mod (dustFluorite).',line:2});
-u('hfk','forno-de-acido-fluoridrico',715,1520,{recipe:'Ciclo (provisório, 10 s, 12.800 IF): 1 pó de fluorita + 500 mB de ácido sulfúrico → 500 mB de ácido fluorídrico + 1 gesso.',info:'Forno rotativo: o elevador de canecas leva a fluorita até a cabeça de alimentação, onde entra o ácido, reagem no tambor aquecido que gira (coroa dentada, pinhão e roletes), o gás passa pelo lavador e pelo condensador até o tanque e o gesso sai na cabeça de descarga. Bobinas e aquecedores acesos, tambor, pinhão e roletes girando, LEDs e manômetros nos painéis das coifas, sons do tambor, do acionamento e das bobinas. Estrutura 5×9×5 (153 blocos). Modelo do usuário.',line:2});
-u('hf','acido-fluoridrico',925,1520,{recipe:'Sai do Forno de Ácido Fluorídrico: 500 mB por ciclo.',info:'Corrosivo e tóxico. Entra na Unidade de Conversão.',line:2});
+u('fluoriteDust','po-de-fluorita',715,1720,{recipe:'Sai do Triturador do IE (3 por minério, 1 por cristal).',info:'Fluoreto de cálcio em pó: o que o Forno de Ácido Fluorídrico usa, 1 por ciclo. Vale o de qualquer mod (dustFluorite).',line:2});
+u('hfk','forno-de-acido-fluoridrico',715,1520,{recipe:'Ciclo (provisório, 10 s, 12.800 IF): 1 pó de fluorita + 500 mB de ácido sulfúrico → 500 mB de ácido fluorídrico + 1 gesso. Recuperação: 1.000 mB de ácido diluído + 250 mB de ácido sulfúrico → 400 mB de ácido fluorídrico.',info:'Forno rotativo: o elevador de canecas leva a fluorita até a cabeça de alimentação, onde entra o ácido, reagem no tambor aquecido que gira (coroa dentada, pinhão e roletes), o gás passa pelo lavador e pelo condensador até o tanque e o gesso sai na cabeça de descarga. Bobinas e aquecedores acesos, tambor, pinhão e roletes girando, LEDs e manômetros nos painéis das coifas, sons do tambor, do acionamento e das bobinas. Estrutura 5×9×5 (153 blocos). Modelo do usuário.',line:2});
+u('hf','acido-fluoridrico',925,1520,{recipe:'Sai do Forno de Ácido Fluorídrico: 500 mB por ciclo.',info:'Corrosivo e tóxico. Entra no Hidrofluoretador e na Unidade de Fluoração.',line:2});
 u('gyp','gesso',925,1720,{recipe:'Subproduto do Forno de Ácido Fluorídrico: 1 por ciclo.',info:'Três usos: no Forno a Arco do IE com pó de coque volta a cal e enxofre (2 gessos → 2 cais + 1 enxofre); no Misturador do IE substitui a argila no concreto e rende 750 mB; 4 fazem o Bloco de Gesso, que vira ladrilho, tijolos, laje e escada como o aglomerado.',line:2});
-u('h2','hidrogenio',1340,1720,{recipe:'Sai do Eletrolisador: água ou vapor → hidrogênio + oxigênio.',info:'Vai reduzir o óxido de urânio dentro da conversão (ainda não usado). Inflamável.',line:2});
+u('h2','hidrogenio',1340,1720,{recipe:'Sai do Eletrolisador: água ou vapor → hidrogênio + oxigênio.',info:'Reduz o yellowcake na Unidade de Redução. Inflamável.',line:2});
 u('elz','eletrolisador',1550,1720,{recipe:'Ciclo (12,5 s): 500 mB de água → 1.000 mB de hidrogênio + 500 mB de oxigênio + 5 mB de água pesada, 1.024 IF/t. Com vapor são 768 IF/t, mas sem água pesada.',info:'O transformador, em óleo isolante, alimenta duas baterias de células; os gases se formam nelas e sobem para os tanques. Gasta cerca de 11 mB de óleo por ciclo e sem ele para. Hidrogênio cheio para a máquina; o oxigênio que sobra é solto e a água pesada que sobra se perde. As células brilham em azul enquanto roda. Estrutura 5×9×5 (176 blocos).',line:2});
 u('waterE','agua-ou-vapor',1550,1900,{line:2});
 u('heavyW','agua-pesada-2',1760,1900,{info:'Só com água, não com vapor. O que sobra com o tanque cheio se perde. Uso previsto: um reator a água pesada.',line:2});
 u('o2','oxigenio',1760,1720,{info:'Com o tanque cheio a válvula de alívio do Eletrolisador solta o excesso. Uso previsto: bônus opcional na queima da Unidade de Ácido Sulfúrico (ainda não). Oxidante.',line:2});
-u('drumA','tambor-de-concentrado',1130,1720,{recipe:'Da linha 1, cheio de yellowcake.',info:'Guarda e transporta o yellowcake; a Unidade de Conversão recebe o yellowcake solto.',line:2,alias:'drum'});
-u('conv','unidade-de-conversao',1130,1520,{line:2});
-u('uf6n','hexafluoreto-natural',1340,1520,{recipe:'Saída da conversão → Unidade de Enriquecimento.',info:'UF₆ com a proporção natural de urânio-235. Lilás claro ao branco, com cristais hexagonais.',line:2});
-u('enrB','unidade-de-enriquecimento',1550,1520,{line:2});
-u('deconv','unidade-de-desconversao',1970,1720,{recipe:'400 mB de hexafluoreto empobrecido + 400 mB de vapor → 1 óxido de urânio empobrecido + 250 mB de ácido fluorídrico (10 s, 96 IF/t).',info:'O vapor quebra o hexafluoreto no reator de hidrólise; o pó passa pelo forno rotativo, aquecido pelo forno elétrico, e sai como óxido estável, e o ácido fluorídrico volta para a Unidade de Conversão.',line:2});
-u('uf6d','hexafluoreto-empobrecido',1760,1520,{info:'Pouco urânio-235; vai para a Desconversão.',line:2});
+u('drumA','tambor-de-concentrado',1130,1720,{recipe:'Da linha 1, cheio de yellowcake.',info:'Guarda e transporta o yellowcake; a Unidade de Redução só recebe yellowcake em tambores.',line:2,alias:'drum'});
+u('convRed','unidade-de-reducao',1130,1520,{line:2});
+u('convHidro','hidrofluoretador',1340,1520,{line:2});
+u('convFluor','unidade-de-fluoracao',1550,1520,{line:2});
+u('uf6n','hexafluoreto-natural',1760,1520,{recipe:'Saída da conversão → Unidade de Enriquecimento.',info:'UF₆ com a proporção natural de urânio-235. Lilás claro ao branco, com cristais hexagonais.',line:2});
+u('enrB','unidade-de-enriquecimento-1-modulo',1970,1520,{line:2});
+u('deconv','unidade-de-desconversao',2180,1720,{recipe:'1.000 mB de hexafluoreto empobrecido + 500 mB de vapor → 2 óxidos de urânio empobrecido + 600 mB de ácido fluorídrico (10 s, 192 IF/t).',info:'O vapor quebra o hexafluoreto no reator de hidrólise; o pó passa pelo forno rotativo, aquecido pelo forno elétrico, e sai como óxido estável, e o ácido fluorídrico volta para a linha.',line:2});
+u('uf6d','hexafluoreto-empobrecido',2180,1520,{info:'Pouco urânio-235; vai para a Desconversão.',line:2});
 g.nodes.filter(x=>['sacid','steam','hf'].includes(x.id)).forEach(x=>x.line=2);
 e('sulfurA','acidUnit','supply');e('waterA','acidUnit','supply');e('acidUnit','sacid');e('acidUnit','steam','waste','',[[300,1585],[300,1640],[440,1640],[440,1720],[458,1720]]);
 e('sacid','hfk');e('fluorite','crushF','supply');e('crushF','fluoriteDust');e('fluoriteDust','hfk','supply');e('hfk','hf');e('hfk','gyp','waste','',[[715,1585],[715,1640],[860,1640],[860,1720],[873,1720]]);
-e('hf','conv');e('drumA','conv','supply');e('h2','conv','supply');e('elz','h2');e('waterE','elz','supply');e('elz','o2','waste');e('elz','heavyW');e('conv','uf6n');e('uf6n','enrB');e('enrB','uf6d','waste');e('uf6d','deconv','waste');
+e('hf','convHidro','','',[[925,1455],[925,1420],[1340,1420],[1340,1455]]);e('hf','convFluor','supply','',[[925,1455],[925,1400],[1550,1400],[1550,1455]]);e('drumA','convRed','supply');e('h2','convRed','supply');e('convRed','convHidro');e('convHidro','convFluor');e('elz','h2');e('waterE','elz','supply');e('elz','o2','waste');e('elz','heavyW');e('convFluor','uf6n');e('uf6n','enrB');e('enrB','uf6d','waste');e('uf6d','deconv','waste');
 })();

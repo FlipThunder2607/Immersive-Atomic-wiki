@@ -448,7 +448,7 @@ table.recipes td.to{color:var(--gold);font-size:17px;padding:0 4px}
 .notes dd{margin:3px 0 0;font-size:13px;line-height:1.5}
 .notes.leds{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));max-width:780px}
 .led{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:#303236;box-shadow:0 0 0 2px #0008}
-.led.on{background:#4fe06a;box-shadow:0 0 0 2px #0008,0 0 8px #4fe06a}.led.stop{background:#f0483a;box-shadow:0 0 0 2px #0008,0 0 8px #f0483a}
+.led.on{background:#4fe06a;box-shadow:0 0 0 2px #0008,0 0 8px #4fe06a}.led.warm{background:#f5b83d;box-shadow:0 0 0 2px #0008,0 0 8px #f5b83d}.led.stop{background:#f0483a;box-shadow:0 0 0 2px #0008,0 0 8px #f0483a}
 ol.do{margin:8px 0;padding:0;list-style:none;counter-reset:do;max-width:min(100%,clamp(780px,52vw,1250px))}
 ol.do li{counter-increment:do;position:relative;padding:5px 0 5px 38px;font-size:14px;line-height:1.5}
 ol.do li::before{content:counter(do);position:absolute;left:0;top:4px;width:24px;height:24px;line-height:24px;text-align:center;font-weight:bold;font-size:13px;color:#111;background:var(--gold)}
@@ -476,6 +476,7 @@ html.premium .notes dt{font:700 14px Georgia,serif;color:#f0cf86;text-shadow:1px
 html.premium .notes dd{color:#e6dccb}
 html.premium .led{width:12px;height:12px;vertical-align:-1px;background:radial-gradient(circle at 35% 30%,#6a6a6a,#26221f 60%);box-shadow:0 0 0 1px #000,0 0 0 3px var(--brass-d),0 0 0 4px #000}
 html.premium .led.on{background:radial-gradient(circle at 35% 30%,#e2ffe0,#4fe06a 45%,#12752a);box-shadow:0 0 0 1px #000,0 0 0 3px var(--brass-d),0 0 0 4px #000,0 0 14px #4fe06a99}
+html.premium .led.warm{background:radial-gradient(circle at 35% 30%,#fff2d0,#f5b83d 45%,#8a5a08);box-shadow:0 0 0 1px #000,0 0 0 3px var(--brass-d),0 0 0 4px #000,0 0 14px #f5b83d99}
 html.premium .led.stop{background:radial-gradient(circle at 35% 30%,#ffe0da,#f0483a 45%,#861308);box-shadow:0 0 0 1px #000,0 0 0 3px var(--brass-d),0 0 0 4px #000,0 0 14px #f0483a99}
 html.premium .notes.leds .led{margin:0 11px 0 4px}
 html.premium ol.do li{color:#efe6d4;text-shadow:0 1px 2px #000}
