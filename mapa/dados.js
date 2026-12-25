@@ -4,7 +4,7 @@
    code yet), 'Previsto' (planned, details open), 'Em aberto' (undecided); 'IE' and 'Vanilla' are outside the mod.
    Quantities are game design values, not real chemical procedures. */
 window.IN_GRAPH={width:2820,height:2000,nodes:[],edges:[],
-  meta:{version:'0.2.1',next:'0.2.2',updated:'23/12/2026'}};
+  meta:{version:'0.2.2',next:'0.2.3',updated:'25/12/2026'}};
 (()=>{const g=IN_GRAPH;
 const n=(id,name,x,y,kind,img,recipe,info,status='Previsto',extra={})=>g.nodes.push({id,name,x,y,kind,img,recipe,info,status,...extra});
 // u: a module of entidades.js placed on the map, with what is particular to this use
@@ -66,7 +66,7 @@ u('deposit','deposito-metalico-misto',1760,935);
 u('recovery','triturador-ie',1960,935,{recipe:'1 depósito → escória + 20% ferro, 12% alumínio, 8% cobre, 6% chumbo, 4% níquel, 2% urânio, 30% argila (4.800 IF).',info:'Os metais que estavam dissolvidos no efluente voltam como pepitas.',step:'No jogo'});
 u('nuggets','metais-recuperados',2170,935);
 u('poor','efluente-pobre',1545,1180);
-u('neutral','misturador-ie',1130,1180,{name:'Neutralização • IE',recipe:'Misturador do IE: 1.000 mB de efluente químico OU efluente pobre + 1 cal → 1.000 mB de lama neutralizada (1.600 IF).',info:'Os metais precipitam com a cal. Modelo: o Misturador do IE.',step:'No jogo'});
+u('neutral','neutralizador',1130,1180,{recipe:'1.000 mB de efluente químico OU efluente pobre + 1 cal → 1.000 mB de lama neutralizada (5 s, 32 IF/t).',info:'Os metais precipitam com a cal.'});
 u('sludge','lama-neutralizada',925,1180);
 u('filterSludge','filtro-prensa',715,1180,{name:'Filtração da lama',recipe:'No filtro-prensa: 8.000 mB de lama neutralizada → 2 tortas + 6.000 mB de água comum.',info:'O mesmo filtro-prensa e os mesmos filtros; um tipo de alimentação por vez.'});
 u('cake','torta-de-neutralizacao',510,1180);

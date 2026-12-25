@@ -7,15 +7,15 @@ Minecraft 1.12.2 about the nuclear fuel cycle, from uranium ore to the reactor.
 **Read it here:** https://flipthunder2607.github.io/Immersive-Atomic-wiki/
 
 Available in **Portuguese (PT-BR) and English**: switch with the button at the top right. Your choice is remembered;
-the first visit follows your browser's language.
+the first visit opens in English.
 
 ## What is in it
 
-- **In production:** the uranium purification line, which is playable now. It takes IE's uranium powder to
+- **In game:** uranium purification, enrichment (conversion, enrichment and deconversion) and their support machines. The purification line takes IE's uranium powder to
   yellowcake through the Chemical Processing Unit, the Filtration Unit, the Chemical Separation Unit, the Precipitation
   Unit and the Industrial Dryer. The Metal Extractor is a side branch that recovers metals from the effluent. It also
   covers the line's supplies and reagents, its by-products and how each one is treated or recycled.
-- **Next stages:** what is planned after it. These are enrichment, fuel fabrication (pellets, rods and assemblies), the
+- **Next stages:** fuel fabrication (pellets, rods and assemblies), which is in development, and what is planned after it: the
   reactor, power generation (exchangers, condensers, turbines and alternators), and spent fuel and waste.
 - **Systems:** control and automation (the mod's own computers, data network, panels and chips, and automation without
   a computer), and radiation and safety, with the hazards of each material and how to protect against them.
