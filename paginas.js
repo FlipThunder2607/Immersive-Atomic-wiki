@@ -115,7 +115,7 @@ const HZ=(()=>{const src=id=>IN_GRAPH.nodes.find(n=>n.id===id)||{},nodes=[],edge
     return machine?WIDE:LEAF;};
   const half=(x0,y0,types)=>{let y=y0;types.forEach(t=>{const rows=t.subs.length,ty=y+(rows-1)*ROW/2,TX=x0+330,SX=x0+560;
     nodes.push({id:t.id,name:t.name,x:TX,y:ty,kind:'machine',glyph:t.glyph,status:'Definido',recipe:t.recipe,info:t.info});
-    t.prot.forEach(([pid,pname,pinfo],i)=>{const py=ty+(i-(t.prot.length-1)/2)*120;nodes.push({id:pid,name:pname,x:x0+90,y:py,kind:'item',glyph:'✚',status:'Em aberto',recipe:pinfo,info:'Proteção: próximo passo do design.'});
+    t.prot.forEach(([pid,pname,pinfo,pstatus,pimg],i)=>{const py=ty+(i-(t.prot.length-1)/2)*120;nodes.push({id:pid,name:pname,x:x0+90,y:py,kind:'item',img:pimg||null,glyph:'✚',status:pstatus||'Em aberto',recipe:pinfo,info:pstatus?'':'Proteção: próximo passo do design.'});
       edges.push({a:pid,b:t.id,type:'supply',via:[[x0+142,py],[x0+190,py],[x0+190,ty],[TX-85,ty]]});});
     t.subs.forEach((sub,r)=>{const sy=y+r*ROW;nodes.push({id:sub.id,name:sub.name,x:SX,y:sy,kind:'item',glyph:sub.glyph,status:sub.status||'Definido',recipe:sub.recipe,info:sub.info});
       edges.push({a:t.id,b:sub.id,type:'main',via:[[TX+85,ty],[TX+125,ty],[TX+125,sy],[SX-52,sy]]});
@@ -124,7 +124,7 @@ const HZ=(()=>{const src=id=>IN_GRAPH.nodes.find(n=>n.id===id)||{},nodes=[],edge
     y+=rows*ROW+70;});};
   half(0,120,[
     {id:'rad',name:'Radiológica',glyph:'☢',recipe:'Dose de radiação. Acumula no jogador e cai muito devagar.',info:'Efeitos por dose: baixa (só o dosímetro), moderada (fome, fraqueza leve), alta (náusea, sem regeneração), severa (vida máxima menor, dano), letal (dano contínuo). Postura: tempo, distância e blindagem. Na purificação a radiação é baixa; o risco cresce no enriquecimento, no reator e no combustível usado.',
-      prot:[['p_shield','Blindagem','Diminui a irradiação entre o jogador e a fonte.'],['p_dosi','Dosímetro','Mostra a dose acumulada.'],['p_treat','Tratamento da dose interna','Item futuro para a dose que fica no corpo.']],
+      prot:[['p_shield','Blindagem','Diminui a irradiação entre o jogador e a fonte.','No jogo'],['p_det','Detector e contador','Mostram e fazem ouvir a radiação do lugar.','No jogo'],['p_dosi','Dosímetro de Bolso','Mostra a dose acumulada, uma vez cada.','No jogo','x16/dosimetro_caneta.png'],['p_treat','Tratamento da dose interna','Item futuro para a dose que fica no corpo.']],
       subs:[{id:'r_ext',name:'Externa (irradiação)',glyph:'◎',recipe:'Ficar perto de uma fonte: itens no inventário, tanques e blocos com material radioativo, reator.',info:'Diminui com a distância e com blindagem.',
           leaves:[['yellow','Yellowcake',2,'No jogo'],['umido','Concentrado úmido',2,'No jogo'],['pura','Solução purificada',2,'No jogo'],['polpa','Polpa e solução bruta',1,'No jogo'],['u','Pó de urânio',1,'Definido'],[null,'Combustível usado',4,'Previsto']]},
         {id:'r_int',name:'Interna',glyph:'●',recipe:'Material radioativo dentro do corpo: pó respirado ou contato com líquido radioativo.',info:'O pior caso: continua dando dose depois que o jogador se afasta. Pode precisar de tratamento.',
@@ -1173,10 +1173,17 @@ const pages=[
     [['usado','resf'],['resf','trat'],['trat','dep','waste']])},
   links:[['subprodutos','Subprodutos da purificação (no jogo)']]},
 {id:'seguranca',group:'Base de todas as linhas',desc:'Atravessa todas as linhas',title:'Radiação e segurança',
-  lead:'Os perigos de cada material e como se proteger deles. São quatro tipos de contaminação. Por enquanto o mod só mostra avisos no tooltip: nenhum efeito existe no jogo ainda.',
+  lead:'Os perigos de cada material e como se proteger deles. São quatro tipos de contaminação. A dose de radiação e os detectores já funcionam, mas por enquanto só a fonte de teste do modo criativo emite: urânio, máquinas e combustível ainda não. Os outros tipos só mostram avisos no tooltip.',
   hazards:['rad','par','qui','fis'],graph:{plan:HZ.plan},hazardTable:HZ.table,noCards:true,
-  text:[['Avisos que já existem',{table:{head:['Material','Aviso'],rows:[['Polpa, solução bruta e efluente','Corrosivo e radioativo (fraco)'],['Solvente','Inflamável'],['Concentrado e yellowcake','Radioativo (fraco) e tóxico se inalado'],['Torta e aglomerado','Traços radioativos'],['Ácido sulfúrico','Corrosivo e oxidante'],['Vapor','Quente']]}}],
-    ['O que está planejado',{table:{head:['Grupo','Itens e blocos'],rows:[['Proteção','Roupa, máscara e luvas'],['Identificação','Dosímetros, detectores e sinalização'],['Contenção','Blindagem de chumbo, concreto e carbeto de boro'],['Multiblocos','Armazenamento e descontaminação'],['Material enriquecido','Criticidade']]}}]]},
+  text:[['Instrumentos no jogo',{table:{head:['Item','O que faz','Receita'],rows:[
+      ['Detector de Campo','Na mão, fica no peito: olhe para baixo para ler, clique para trocar a escala (1, 10 ou 100 R/min). No chão ou na parede, dá um sinal de redstone que segue o ponteiro','Contador Portátil, capacitor de alta tensão, chapa de tungstênio, 2 válvulas, 2 chapas de aço, 2 couros'],
+      ['Contador Portátil','Só estala, em qualquer lugar do inventário ou no cinto do Baubles','2 válvulas, placa de circuito, 2 chapas de aço, pepita de tungstênio, painel de vidro, 2 fios de cobre'],
+      ['Dosímetro de Bolso','Mostra a dose do corpo pela lente. Cada um dá uma leitura','Painel de vidro, chapa de alumínio, pepita de cobre: faz 4'],
+      ['Fonte de Radiação de Teste','Emite de 0 a 100 R/min, o que a interface disser','Só no modo criativo']]}}],
+    ['O que a dose faz',{table:{head:['Dose','Efeito'],rows:[['50 R','Fome e fraqueza'],['100 R','Também náusea, e a vida não volta sozinha'],['200 R','Também 3 corações a menos e algum dano'],['400 R','Dano constante']]}}],
+    ['Bom saber',{list:[['Distância','A radiação cai com o quadrado da distância.'],['Blindagem','Concreto, vidro plumbífero, chumbo e máquinas montadas no caminho seguram parte dela.'],['O corpo se recupera','A dose cai 0,5 R por minuto. Morrer zera.'],['O som','Acima de 20 R/min o tubo satura e um rugido cobre os estalos.'],['Config','A aba de radiação muda tudo, ou desliga.']]}],
+    ['Avisos que já existem',{table:{head:['Material','Aviso'],rows:[['Polpa, solução bruta e efluente','Corrosivo e radioativo (fraco)'],['Solvente','Inflamável'],['Concentrado e yellowcake','Radioativo (fraco) e tóxico se inalado'],['Torta e aglomerado','Traços radioativos'],['Ácido sulfúrico','Corrosivo e oxidante'],['Vapor','Quente']]}}],
+    ['O que está planejado',{table:{head:['Grupo','Itens e blocos'],rows:[['Proteção','Roupa, máscara e luvas'],['Fontes','Urânio, máquinas, tanques e combustível emitindo radiação'],['Identificação','Sinalização'],['Contenção','Blindagem de carbeto de boro'],['Multiblocos','Armazenamento e descontaminação'],['Material enriquecido','Criticidade']]}}]]},
 {id:'catalogo',group:'Referência',desc:'Todos os itens e fluidos',short:'Catálogo',title:'Catálogo de itens e fluidos',catalog:true},
 {id:'creditos',group:'Referência',desc:'O mod original, os autores e os créditos',title:'Créditos',
   lead:'O Immersive Atomic é um addon: ele só existe por causa do Immersive Engineering, de onde vêm os blocos das estruturas, as máquinas que fazem os insumos, o visual e o jeito de construir multiblocos. Esta página reúne quem fez o mod, quem ajudou e tudo o que veio de outros projetos.',
